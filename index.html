@@ -136,6 +136,22 @@
 
     .nav-btn:hover { background: var(--gold-l); transform: translateY(-1px); }
 
+    .lang-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: .78rem;
+      font-weight: 700;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border2);
+      cursor: pointer;
+      letter-spacing: .5px;
+      transition: all .2s;
+      font-family: "Inter", sans-serif;
+    }
+
+    .lang-btn:hover { color: var(--gold-l); border-color: rgba(201,162,39,.4); }
+
     /* ══════════════════════════
        HERO
     ══════════════════════════ */
@@ -1017,7 +1033,7 @@
 
     .contact-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 14px;
       margin-top: 56px;
     }
@@ -1064,6 +1080,7 @@
       .pcard-lg, .pcard-sm, .pcard-md { grid-column: span 1; }
       .about-layout { grid-template-columns: 1fr; gap: 48px; }
       .contact-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid .ccard:last-child { grid-column: span 2; }
       .nav-links { display: none; }
     }
   </style>
@@ -1075,12 +1092,15 @@
     <div class="nav-inner">
       <a href="#" class="logo g">KF.</a>
       <ul class="nav-links">
-        <li><a href="#sobre">Sobre</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projetos">Projetos</a></li>
-        <li><a href="#contato">Contato</a></li>
+        <li><a href="#sobre" data-en="About">Sobre</a></li>
+        <li><a href="#skills" data-en="Skills">Skills</a></li>
+        <li><a href="#projetos" data-en="Projects">Projetos</a></li>
+        <li><a href="#contato" data-en="Contact">Contato</a></li>
       </ul>
-      <a href="https://github.com/Kauafer" target="_blank" class="nav-btn">GitHub ↗</a>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <button id="lang-toggle" class="lang-btn" onclick="toggleLang()">EN</button>
+        <a href="https://github.com/Kauafer" target="_blank" class="nav-btn">GitHub ↗</a>
+      </div>
     </div>
   </nav>
 
@@ -1094,7 +1114,7 @@
         <div class="hero-left reveal">
           <div class="avail-tag">
             <span class="blink"></span>
-            Disponível para novos projetos
+            <span data-en="Available for new projects">Disponível para novos projetos</span>
           </div>
 
           <h1>
@@ -1103,13 +1123,13 @@
             <span style="color:var(--muted);font-size:60%;font-weight:300;letter-spacing:-1px;font-style:italic;">FullStack Dev.</span>
           </h1>
 
-          <p class="hero-desc">
+          <p class="hero-desc" data-en="I build complete web applications from scratch to deploy — solid architecture, converting interfaces and code that scales.">
             Construo aplicações web completas do zero ao deploy — arquitetura sólida, interface que converte e código que escala.
           </p>
 
           <div class="hero-actions">
-            <a href="#projetos" class="btn btn-gold">Ver Projetos →</a>
-            <a href="#contato" class="btn btn-ghost">Entrar em contato</a>
+            <a href="#projetos" class="btn btn-gold" data-en="View Projects →">Ver Projetos →</a>
+            <a href="#contato" class="btn btn-ghost" data-en="Get in touch">Entrar em contato</a>
           </div>
         </div>
 
@@ -1165,9 +1185,9 @@
   <section id="skills">
     <div class="container">
       <div class="skills-header reveal">
-        <span class="eyebrow">// tecnologias</span>
-        <h2 class="sec-title">Stack completo</h2>
-        <p class="sec-desc" style="margin:0 auto;">Do banco de dados ao deploy, com as ferramentas certas para cada camada.</p>
+        <span class="eyebrow" data-en="// technologies">// tecnologias</span>
+        <h2 class="sec-title" data-en="Full Stack">Stack completo</h2>
+        <p class="sec-desc" style="margin:0 auto;" data-en="From database to deploy, with the right tools for each layer.">Do banco de dados ao deploy, com as ferramentas certas para cada camada.</p>
       </div>
       <div class="skills-grid reveal">
         <div class="skill-pill"><span>⚛️</span> React</div>
@@ -1190,9 +1210,9 @@
   <section id="projetos">
     <div class="container">
       <div class="reveal">
-        <span class="eyebrow">// projetos</span>
-        <h2 class="sec-title">O que construí</h2>
-        <p class="sec-desc">Produtos reais — do zero ao deploy, com stack completa e identidade própria.</p>
+        <span class="eyebrow" data-en="// projects">// projetos</span>
+        <h2 class="sec-title" data-en="What I've built">O que construí</h2>
+        <p class="sec-desc" data-en="Real products — from scratch to deploy, with complete stack and unique identity.">Produtos reais — do zero ao deploy, com stack completa e identidade própria.</p>
         <div class="gold-bar"></div>
       </div>
 
@@ -1238,7 +1258,7 @@
               <a href="https://thebehindlab.com" target="_blank" class="pc-link">↗</a>
             </div>
             <div class="pc-name">thebehindlab</div>
-            <div class="pc-desc">Plataforma SaaS completa de IA para empreendedores digitais. Gera produtos, scripts, copies e imagens com IA. Sistema com autenticação, dashboard, checkout e painel de afiliados.</div>
+            <div class="pc-desc" data-en="Full AI SaaS platform for digital entrepreneurs. Generates products, scripts, copies and images with AI. System with authentication, dashboard, checkout and affiliate panel.">Plataforma SaaS completa de IA para empreendedores digitais. Gera produtos, scripts, copies e imagens com IA. Sistema com autenticação, dashboard, checkout e painel de afiliados.</div>
             <div class="pc-tags">
               <span class="tag tg">Next.js</span>
               <span class="tag tg">React</span>
@@ -1248,8 +1268,8 @@
               <span class="tag td">Tailwind</span>
             </div>
             <div class="pc-bottom">
-              <span class="status s-live">Em produção</span>
-              <span class="pc-cat">SaaS · IA</span>
+              <span class="status s-live" data-en="In Production">Em produção</span>
+              <span class="pc-cat" data-en="SaaS · AI">SaaS · IA</span>
             </div>
           </div>
         </div>
@@ -1296,7 +1316,7 @@
               <span class="pc-link" style="opacity:.4;cursor:default;">🔒</span>
             </div>
             <div class="pc-name">Affiliate Autopilot</div>
-            <div class="pc-desc">Cria vídeos de afiliados automaticamente. Claude escreve o roteiro, DALL-E gera as cenas, TTS narra e FFmpeg monta o MP4 final.</div>
+            <div class="pc-desc" data-en="Automatically creates affiliate videos. Claude writes the script, DALL-E generates the scenes, TTS narrates and FFmpeg assembles the final MP4.">Cria vídeos de afiliados automaticamente. Claude escreve o roteiro, DALL-E gera as cenas, TTS narra e FFmpeg monta o MP4 final.</div>
             <div class="pc-tags">
               <span class="tag tg">Claude AI</span>
               <span class="tag tg">OpenAI</span>
@@ -1304,8 +1324,8 @@
               <span class="tag td">FFmpeg</span>
             </div>
             <div class="pc-bottom">
-              <span class="status s-dev">Desenvolvimento</span>
-              <span class="pc-cat">Automação · IA</span>
+              <span class="status s-dev" data-en="In Development">Desenvolvimento</span>
+              <span class="pc-cat" data-en="Automation · AI">Automação · IA</span>
             </div>
           </div>
         </div>
@@ -1344,7 +1364,7 @@
               <span class="pc-link" style="opacity:.4;cursor:default;">🔒</span>
             </div>
             <div class="pc-name">Radar Produto Lucrativo</div>
-            <div class="pc-desc">SaaS para pesquisa de produtos em marketplaces. Dashboard com métricas, análise de lucratividade e filtros avançados.</div>
+            <div class="pc-desc" data-en="SaaS for product research in marketplaces. Dashboard with metrics, profitability analysis and advanced filters.">SaaS para pesquisa de produtos em marketplaces. Dashboard com métricas, análise de lucratividade e filtros avançados.</div>
             <div class="pc-tags">
               <span class="tag tg">Next.js</span>
               <span class="tag tg">TypeScript</span>
@@ -1352,8 +1372,8 @@
               <span class="tag td">PostgreSQL</span>
             </div>
             <div class="pc-bottom">
-              <span class="status s-dev">Desenvolvimento</span>
-              <span class="pc-cat">SaaS · E-commerce</span>
+              <span class="status s-dev" data-en="In Development">Desenvolvimento</span>
+              <span class="pc-cat" data-en="SaaS · E-commerce">SaaS · E-commerce</span>
             </div>
           </div>
         </div>
@@ -1386,7 +1406,7 @@
               <span class="pc-link" style="opacity:.4;cursor:default;">🔒</span>
             </div>
             <div class="pc-name">Universe Pro</div>
-            <div class="pc-desc">Plataforma de lives e campeonatos com dashboard, autenticação JWT, calendário de eventos e painel admin completo.</div>
+            <div class="pc-desc" data-en="Live streaming and championship platform with dashboard, JWT authentication, event calendar and complete admin panel.">Plataforma de lives e campeonatos com dashboard, autenticação JWT, calendário de eventos e painel admin completo.</div>
             <div class="pc-tags">
               <span class="tag tg">Next.js 14</span>
               <span class="tag tg">TypeScript</span>
@@ -1394,8 +1414,8 @@
               <span class="tag td">JWT</span>
             </div>
             <div class="pc-bottom">
-              <span class="status s-live">Concluído</span>
-              <span class="pc-cat">Plataforma · Eventos</span>
+              <span class="status s-live" data-en="Completed">Concluído</span>
+              <span class="pc-cat" data-en="Platform · Events">Plataforma · Eventos</span>
             </div>
           </div>
         </div>
@@ -1431,16 +1451,16 @@
               <div class="pc-icon">⚖️</div>
               <span class="pc-link" style="opacity:.4;cursor:default;">🔒</span>
             </div>
-            <div class="pc-name">Site de Advocacia</div>
-            <div class="pc-desc">Landing page de alta conversão para escritório jurídico — serviços, depoimentos, formulário e WhatsApp integrado.</div>
+            <div class="pc-name" data-en="Law Firm Website">Site de Advocacia</div>
+            <div class="pc-desc" data-en="High-conversion landing page for a law firm — services, testimonials, form and WhatsApp integration.">Landing page de alta conversão para escritório jurídico — serviços, depoimentos, formulário e WhatsApp integrado.</div>
             <div class="pc-tags">
               <span class="tag tg">Next.js</span>
               <span class="tag tg">TypeScript</span>
               <span class="tag td">Tailwind</span>
             </div>
             <div class="pc-bottom">
-              <span class="status s-live">Concluído</span>
-              <span class="pc-cat">Landing Page · Jurídico</span>
+              <span class="status s-live" data-en="Completed">Concluído</span>
+              <span class="pc-cat" data-en="Landing Page · Legal">Landing Page · Jurídico</span>
             </div>
           </div>
         </div>
@@ -1485,7 +1505,7 @@
               <span class="pc-link" style="opacity:.4;cursor:default;">🔒</span>
             </div>
             <div class="pc-name">CompRe Rural</div>
-            <div class="pc-desc">Plataforma imobiliária rural com catálogo de propriedades, sistema de leads, filtros por região e formulário de captura integrado.</div>
+            <div class="pc-desc" data-en="Rural real estate platform with property catalog, lead system, regional filters and integrated capture form.">Plataforma imobiliária rural com catálogo de propriedades, sistema de leads, filtros por região e formulário de captura integrado.</div>
             <div class="pc-tags">
               <span class="tag tg">Next.js</span>
               <span class="tag tg">TypeScript</span>
@@ -1493,8 +1513,8 @@
               <span class="tag td">Prisma</span>
             </div>
             <div class="pc-bottom">
-              <span class="status s-live">Concluído</span>
-              <span class="pc-cat">Demo · Imobiliário</span>
+              <span class="status s-live" data-en="Completed">Concluído</span>
+              <span class="pc-cat" data-en="Demo · Real Estate">Demo · Imobiliário</span>
             </div>
           </div>
         </div>
@@ -1508,33 +1528,33 @@
     <div class="container">
       <div class="about-layout">
         <div class="about-copy reveal">
-          <span class="eyebrow">// sobre mim</span>
-          <h2 class="sec-title">
+          <span class="eyebrow" data-en="// about me">// sobre mim</span>
+          <h2 class="sec-title" data-en='Code with<br /><span class="g">real purpose</span>'>
             Código com<br /><span class="g">propósito real</span>
           </h2>
           <div class="gold-bar"></div>
           <br />
-          <p>Sou um desenvolvedor FullStack focado em construir produtos digitais que resolvem problemas reais. Trabalho com todo o ciclo — arquitetura, API, banco de dados, interface e deploy.</p>
-          <p>Tenho experiência em SaaS com IA, plataformas de eventos, sites institucionais e sistemas completos de gestão. Cada projeto é tratado com o cuidado de um produto de verdade.</p>
+          <p data-en="I'm a FullStack developer focused on building digital products that solve real problems. I work with the full cycle — architecture, API, database, interface and deploy.">Sou um desenvolvedor FullStack focado em construir produtos digitais que resolvem problemas reais. Trabalho com todo o ciclo — arquitetura, API, banco de dados, interface e deploy.</p>
+          <p data-en="I have experience in SaaS with AI, event platforms, institutional websites and complete management systems. Each project is treated with the care of a real product.">Tenho experiência em SaaS com IA, plataformas de eventos, sites institucionais e sistemas completos de gestão. Cada projeto é tratado com o cuidado de um produto de verdade.</p>
           <a href="https://github.com/Kauafer" target="_blank" class="btn btn-gold" style="margin-top:8px;">Ver GitHub ↗</a>
         </div>
 
         <div class="stat-row reveal" style="transition-delay:.15s;">
           <div class="stat-cell">
             <div class="stat-num g">6+</div>
-            <div class="stat-label">Projetos concluídos</div>
+            <div class="stat-label" data-en="Completed Projects">Projetos concluídos</div>
           </div>
           <div class="stat-cell">
             <div class="stat-num g">2+</div>
-            <div class="stat-label">Anos de experiência</div>
+            <div class="stat-label" data-en="Years of experience">Anos de experiência</div>
           </div>
           <div class="stat-cell">
             <div class="stat-num g">12+</div>
-            <div class="stat-label">Tecnologias no stack</div>
+            <div class="stat-label" data-en="Technologies in stack">Tecnologias no stack</div>
           </div>
           <div class="stat-cell">
             <div class="stat-num g">∞</div>
-            <div class="stat-label">Vontade de aprender</div>
+            <div class="stat-label" data-en="Willingness to learn">Vontade de aprender</div>
           </div>
         </div>
       </div>
@@ -1545,9 +1565,9 @@
   <section id="contato">
     <div class="container">
       <div class="reveal" style="text-align:center;">
-        <span class="eyebrow">// contato</span>
-        <h2 class="sec-title">Vamos trabalhar juntos?</h2>
-        <p class="sec-desc" style="margin:0 auto;">Aberto a freelas, projetos e oportunidades. Me manda uma mensagem.</p>
+        <span class="eyebrow" data-en="// contact">// contato</span>
+        <h2 class="sec-title" data-en="Let's work together?">Vamos trabalhar juntos?</h2>
+        <p class="sec-desc" style="margin:0 auto;" data-en="Open to freelance, projects and opportunities. Send me a message.">Aberto a freelas, projetos e oportunidades. Me manda uma mensagem.</p>
       </div>
 
       <div class="contact-grid reveal" style="transition-delay:.1s;">
@@ -1566,14 +1586,19 @@
           <div class="cc-name">WhatsApp</div>
           <div class="cc-val">(62) 99264-8312</div>
         </a>
+        <a href="https://www.linkedin.com/in/kauã-fernandes-dev/" target="_blank" class="ccard">
+          <span class="cc-icon">💼</span>
+          <div class="cc-name">LinkedIn</div>
+          <div class="cc-val">kauã-fernandes-dev</div>
+        </a>
       </div>
     </div>
   </section>
 
   <!-- FOOTER -->
   <footer>
-    <p><span class="g" style="font-weight:800;">Kauã Ferreira</span> · Desenvolvedor FullStack · © 2025</p>
-    <p style="margin-top:4px;">Feito com dedicação e muito café ☕</p>
+    <p data-en='<span class="g" style="font-weight:800;">Kauã Ferreira</span> · FullStack Developer · © 2025'><span class="g" style="font-weight:800;">Kauã Ferreira</span> · Desenvolvedor FullStack · © 2025</p>
+    <p style="margin-top:4px;" data-en="Made with dedication and lots of coffee ☕">Feito com dedicação e muito café ☕</p>
   </footer>
 
   <script>
@@ -1582,6 +1607,27 @@
     }, { threshold: 0.1 });
 
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    let currentLang = 'pt';
+
+    function toggleLang() {
+      currentLang = currentLang === 'pt' ? 'en' : 'pt';
+      const btn = document.getElementById('lang-toggle');
+      btn.textContent = currentLang === 'pt' ? 'EN' : 'PT';
+      document.documentElement.lang = currentLang === 'pt' ? 'pt-BR' : 'en';
+      document.title = currentLang === 'en'
+        ? 'Kauã Ferreira — FullStack Developer'
+        : 'Kauã Ferreira — Desenvolvedor FullStack';
+
+      document.querySelectorAll('[data-en]').forEach(el => {
+        if (currentLang === 'en') {
+          if (!el.dataset.pt) el.dataset.pt = el.innerHTML;
+          el.innerHTML = el.dataset.en;
+        } else {
+          if (el.dataset.pt) el.innerHTML = el.dataset.pt;
+        }
+      });
+    }
   </script>
 
 </body>
