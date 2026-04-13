@@ -10,19 +10,18 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:         #060606;
-      --bg2:        #0e0e0e;
-      --bg3:        #141414;
-      --border:     #222;
-      --border2:    #2a2a2a;
-      --gold:       #c9a227;
-      --gold-l:     #e8c85a;
-      --gold-xl:    #f5e09a;
-      --gold-d:     #7a5f14;
-      --gold-glow:  rgba(201,162,39,.2);
-      --text:       #f0ead8;
-      --muted:      #9a8a70;
-      --dim:        #5a4e3a;
+      --bg:        #060606;
+      --bg2:       #0e0e0e;
+      --bg3:       #141414;
+      --border:    #222;
+      --border2:   #2a2a2a;
+      --gold:      #c9a227;
+      --gold-l:    #e8c85a;
+      --gold-xl:   #f5e09a;
+      --gold-d:    #7a5f14;
+      --text:      #f0ead8;
+      --muted:     #9a8a70;
+      --dim:       #5a4e3a;
     }
 
     html { scroll-behavior: smooth; }
@@ -38,7 +37,6 @@
     ::-webkit-scrollbar-track { background: var(--bg); }
     ::-webkit-scrollbar-thumb { background: var(--gold-d); border-radius: 2px; }
 
-    /* ── NOISE OVERLAY ── */
     body::after {
       content: '';
       position: fixed;
@@ -49,7 +47,6 @@
       z-index: 999;
     }
 
-    /* ── GLOW BG ── */
     .glow-orb {
       position: absolute;
       border-radius: 50%;
@@ -57,7 +54,6 @@
       filter: blur(80px);
     }
 
-    /* ── UTILS ── */
     .g {
       background: linear-gradient(135deg, #f5e09a 0%, #c9a227 45%, #e8c85a 100%);
       -webkit-background-clip: text;
@@ -65,28 +61,16 @@
       background-clip: text;
     }
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(32px);
-      transition: opacity .7s ease, transform .7s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: none;
-    }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
 
     .container { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
 
-    /* ══════════════════════════
-       NAV
-    ══════════════════════════ */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 500;
-      padding: 0 32px;
-    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+    @keyframes prog  { from{width:30%} to{width:80%} }
+
+    /* ══════════════ NAV ══════════════ */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 500; padding: 0 32px; }
 
     .nav-inner {
       max-width: 1120px;
@@ -96,7 +80,7 @@
       justify-content: space-between;
       padding: 14px 24px;
       border-radius: 16px;
-      background: rgba(10,10,10,.85);
+      background: rgba(10,10,10,.88);
       backdrop-filter: blur(20px);
       border: 1px solid rgba(201,162,39,.12);
     }
@@ -110,7 +94,6 @@
     }
 
     .nav-links { display: flex; gap: 32px; list-style: none; }
-
     .nav-links a {
       color: var(--muted);
       text-decoration: none;
@@ -119,7 +102,6 @@
       letter-spacing: .4px;
       transition: color .2s;
     }
-
     .nav-links a:hover { color: var(--gold-l); }
 
     .nav-btn {
@@ -133,7 +115,6 @@
       letter-spacing: .4px;
       transition: all .2s;
     }
-
     .nav-btn:hover { background: var(--gold-l); transform: translateY(-1px); }
 
     .lang-btn {
@@ -149,12 +130,9 @@
       transition: all .2s;
       font-family: "Inter", sans-serif;
     }
-
     .lang-btn:hover { color: var(--gold-l); border-color: rgba(201,162,39,.4); }
 
-    /* ══════════════════════════
-       HERO
-    ══════════════════════════ */
+    /* ══════════════ HERO ══════════════ */
     #hero {
       min-height: 100vh;
       display: flex;
@@ -165,20 +143,19 @@
     }
 
     .hero-orb1 {
-      width: 600px; height: 600px;
-      background: radial-gradient(circle, rgba(201,162,39,.14) 0%, transparent 70%);
-      top: -100px; left: -150px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(201,162,39,.12) 0%, transparent 70%);
+      top: -200px; left: -200px;
     }
-
     .hero-orb2 {
       width: 400px; height: 400px;
-      background: radial-gradient(circle, rgba(201,162,39,.08) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(201,162,39,.07) 0%, transparent 70%);
       bottom: 0; right: -100px;
     }
 
     .hero-layout {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 3fr 2fr;
       gap: 64px;
       align-items: center;
       width: 100%;
@@ -198,32 +175,35 @@
       font-weight: 600;
       color: var(--gold-l);
       letter-spacing: .5px;
-      margin-bottom: 28px;
-    }
-
-    .blink {
-      width: 6px; height: 6px;
-      background: var(--gold);
-      border-radius: 50%;
-      animation: blink 1.8s infinite;
-    }
-
-    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
-
-    h1 {
-      font-family: "Fraunces", serif;
-      font-size: clamp(3.2rem, 5.5vw, 5.2rem);
-      font-weight: 900;
-      line-height: 1.0;
-      letter-spacing: -3px;
       margin-bottom: 24px;
     }
 
+    .blink { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: blink 1.8s infinite; }
+
+    .hero-name {
+      font-family: "Inter", sans-serif;
+      font-size: clamp(4.8rem, 9vw, 8.5rem);
+      font-weight: 900;
+      line-height: 0.9;
+      letter-spacing: -6px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero-sub {
+      font-size: .88rem;
+      font-style: italic;
+      color: var(--muted);
+      letter-spacing: 1px;
+      margin-bottom: 22px;
+      font-weight: 300;
+    }
+
     .hero-desc {
-      font-size: 1rem;
+      font-size: .95rem;
       color: var(--muted);
       line-height: 1.8;
-      max-width: 440px;
+      max-width: 460px;
       margin-bottom: 36px;
     }
 
@@ -244,90 +224,36 @@
       border: none;
     }
 
-    .btn-gold {
-      background: var(--gold);
-      color: var(--bg);
-      box-shadow: 0 4px 24px rgba(201,162,39,.3);
-    }
+    .btn-gold { background: var(--gold); color: var(--bg); box-shadow: 0 4px 24px rgba(201,162,39,.3); }
+    .btn-gold:hover { background: var(--gold-l); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(201,162,39,.45); }
 
-    .btn-gold:hover {
-      background: var(--gold-l);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 32px rgba(201,162,39,.45);
-    }
+    .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border2); }
+    .btn-ghost:hover { color: var(--gold-l); border-color: rgba(201,162,39,.4); transform: translateY(-2px); }
 
-    .btn-ghost {
-      background: transparent;
-      color: var(--muted);
+    .hero-right { position: relative; z-index: 1; }
+
+    .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .hstat {
+      padding: 28px 22px;
+      border-radius: 16px;
+      background: var(--bg2);
       border: 1px solid var(--border2);
+      transition: all .22s;
     }
+    .hstat:hover { border-color: rgba(201,162,39,.3); transform: translateY(-3px); }
 
-    .btn-ghost:hover {
-      color: var(--gold-l);
-      border-color: rgba(201,162,39,.4);
-      transform: translateY(-2px);
+    .hstat-num {
+      font-family: "Fraunces", serif;
+      font-size: 3.2rem;
+      font-weight: 900;
+      letter-spacing: -3px;
+      line-height: 1;
+      margin-bottom: 8px;
     }
+    .hstat-label { font-size: .74rem; color: var(--muted); font-weight: 500; line-height: 1.4; }
 
-    /* HERO RIGHT — big mockup */
-    .hero-right {
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-mockup-wrap {
-      position: relative;
-      perspective: 1000px;
-    }
-
-    .hero-mockup-wrap::before {
-      content: '';
-      position: absolute;
-      inset: -30px;
-      background: radial-gradient(ellipse at center, rgba(201,162,39,.12) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .browser {
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid rgba(201,162,39,.2);
-      box-shadow: 0 40px 80px rgba(0,0,0,.7), 0 0 0 1px rgba(201,162,39,.1);
-      transform: rotateY(-8deg) rotateX(4deg);
-      transition: transform .4s ease;
-    }
-
-    .browser:hover { transform: rotateY(-3deg) rotateX(2deg); }
-
-    .browser-bar {
-      background: #1a1a1a;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      border-bottom: 1px solid #2a2a2a;
-    }
-
-    .dots { display: flex; gap: 6px; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; }
-    .dot-r { background: #ff5f57; }
-    .dot-y { background: #febc2e; }
-    .dot-g { background: #28c840; }
-
-    .url-bar {
-      flex: 1;
-      background: #111;
-      border-radius: 6px;
-      padding: 5px 12px;
-      font-size: .72rem;
-      color: #555;
-      font-family: monospace;
-    }
-
-    .browser-body { background: #0d0d0d; }
-
-    /* ══════════════════════════
-       SECTION BASE
-    ══════════════════════════ */
+    /* ══════════════ SECTION BASE ══════════════ */
     section { padding: 120px 0; position: relative; }
 
     .eyebrow {
@@ -337,94 +263,101 @@
       text-transform: uppercase;
       color: var(--gold);
       display: block;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
-    .sec-title {
-      font-family: "Fraunces", serif;
-      font-size: clamp(2.2rem, 4vw, 3.2rem);
+    .page-title {
+      font-family: "Inter", sans-serif;
+      font-size: clamp(3.8rem, 7.5vw, 7rem);
       font-weight: 900;
-      line-height: 1.1;
-      letter-spacing: -1.5px;
-      margin-bottom: 16px;
+      letter-spacing: -4px;
+      line-height: 0.9;
+      text-transform: uppercase;
     }
 
     .sec-desc {
       color: var(--muted);
-      font-size: .95rem;
+      font-size: .93rem;
       line-height: 1.8;
-      max-width: 480px;
+      max-width: 540px;
+      margin-top: 16px;
     }
 
-    .gold-bar {
-      width: 36px; height: 3px;
-      background: linear-gradient(90deg, var(--gold), transparent);
-      margin: 20px 0 0;
-      border-radius: 2px;
-    }
+    /* ══════════════ SKILLS ══════════════ */
+    #skills { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 
-    /* ══════════════════════════
-       SKILLS — MARQUEE STYLE
-    ══════════════════════════ */
-    #skills {
-      padding: 100px 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      overflow: hidden;
-    }
-
-    .skills-header {
-      text-align: center;
-      margin-bottom: 64px;
-    }
-
-    .skills-grid {
+    .skills-top {
       display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 40px;
       flex-wrap: wrap;
-      gap: 12px;
-      justify-content: center;
-      max-width: 900px;
-      margin: 0 auto;
+      gap: 24px;
     }
 
-    .skill-pill {
-      display: inline-flex;
-      align-items: center;
+    .skill-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .skill-tab {
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-size: .8rem;
+      font-weight: 700;
+      border: 1px solid var(--border2);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all .2s;
+      font-family: "Inter", sans-serif;
+      letter-spacing: .3px;
+    }
+    .skill-tab.active,
+    .skill-tab:hover {
+      background: rgba(201,162,39,.08);
+      border-color: rgba(201,162,39,.3);
+      color: var(--gold-l);
+    }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
       gap: 10px;
-      padding: 12px 20px;
-      border-radius: 100px;
+    }
+
+    .skill-card {
+      padding: 14px 16px;
+      border-radius: 12px;
       background: var(--bg2);
       border: 1px solid var(--border2);
-      font-size: .85rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .82rem;
       font-weight: 600;
       color: var(--muted);
       transition: all .22s;
       cursor: default;
     }
-
-    .skill-pill:hover {
-      border-color: rgba(201,162,39,.4);
-      color: var(--gold-l);
-      background: rgba(201,162,39,.05);
+    .skill-card:hover {
+      border-color: rgba(201,162,39,.3);
+      color: var(--text);
+      background: rgba(201,162,39,.04);
       transform: translateY(-2px);
     }
+    .skill-icon { font-size: 1.15rem; }
 
-    .skill-pill span:first-child { font-size: 1.1rem; }
+    /* ══════════════ PROJECTS ══════════════ */
+    #projetos { border-top: 1px solid var(--border); }
 
-    /* ══════════════════════════
-       PROJECTS — BENTO
-    ══════════════════════════ */
-    #projetos { background: var(--bg); }
-
-    .bento {
+    /* Featured 2-col */
+    .featured-row {
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      grid-auto-rows: auto;
+      grid-template-columns: 1fr 1fr;
       gap: 16px;
-      margin-top: 64px;
+      margin-top: 48px;
+      margin-bottom: 16px;
     }
 
-    /* Card base */
+    /* Base project card */
     .pcard {
       border-radius: 18px;
       background: var(--bg2);
@@ -435,20 +368,11 @@
       flex-direction: column;
       position: relative;
     }
-
     .pcard:hover {
       border-color: rgba(201,162,39,.3);
       box-shadow: 0 24px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(201,162,39,.12);
       transform: translateY(-5px);
     }
-
-    /* Span rules */
-    .pcard-lg { grid-column: span 7; }
-    .pcard-sm { grid-column: span 5; }
-    .pcard-md { grid-column: span 6; }
-    .pcard-full { grid-column: span 12; }
-
-    /* shimmer line on hover */
     .pcard::before {
       content: '';
       position: absolute;
@@ -458,21 +382,18 @@
       opacity: 0;
       transition: opacity .3s;
     }
-
     .pcard:hover::before { opacity: 1; }
 
-    /* Gold accent card */
     .pcard-hero {
       background: linear-gradient(135deg, #0e0b04 0%, #1a1200 50%, #0e0b04 100%);
       border-color: rgba(201,162,39,.25);
       box-shadow: inset 0 0 60px rgba(201,162,39,.04);
     }
 
-    /* ─ Card content ─ */
     .pc-mockup { flex-shrink: 0; overflow: hidden; }
 
     .pc-info {
-      padding: 24px 26px 26px;
+      padding: 22px 24px 24px;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -486,12 +407,12 @@
     }
 
     .pc-icon {
-      width: 44px; height: 44px;
-      border-radius: 11px;
+      width: 42px; height: 42px;
+      border-radius: 10px;
       background: rgba(201,162,39,.08);
       border: 1px solid rgba(201,162,39,.16);
       display: flex; align-items: center; justify-content: center;
-      font-size: 1.4rem;
+      font-size: 1.3rem;
       flex-shrink: 0;
     }
 
@@ -507,68 +428,152 @@
       font-weight: 700;
       transition: all .2s;
     }
-
     .pc-link:hover { background: rgba(201,162,39,.18); border-color: var(--gold); color: var(--gold-l); }
 
-    .pc-name {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 8px;
-      letter-spacing: -.3px;
-    }
+    .pc-name { font-size: 1.05rem; font-weight: 800; color: var(--text); margin-bottom: 8px; letter-spacing: -.3px; }
+    .pc-desc { font-size: .82rem; color: var(--muted); line-height: 1.65; flex: 1; margin-bottom: 16px; }
+    .pc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
 
-    .pc-desc {
-      font-size: .83rem;
-      color: var(--muted);
-      line-height: 1.65;
-      flex: 1;
-      margin-bottom: 18px;
-    }
-
-    .pc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
-
-    .tag {
-      padding: 3px 9px;
-      border-radius: 5px;
-      font-size: .7rem;
-      font-weight: 700;
-      letter-spacing: .3px;
-    }
-
+    .tag { padding: 3px 9px; border-radius: 5px; font-size: .7rem; font-weight: 700; letter-spacing: .3px; }
     .tg { background: rgba(201,162,39,.1); color: #c9a84c; border: 1px solid rgba(201,162,39,.18); }
     .td { background: rgba(255,255,255,.04); color: var(--muted); border: 1px solid var(--border2); }
 
     .pc-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255,255,255,.05);
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 12px; border-top: 1px solid rgba(255,255,255,.05);
     }
 
     .status {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: .7rem;
-      font-weight: 700;
-      letter-spacing: .5px;
-      text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: .7rem; font-weight: 700; letter-spacing: .5px; text-transform: uppercase;
     }
-
     .s-live { color: #4ade80; }
     .s-live::before { content:''; width:5px;height:5px;background:#4ade80;border-radius:50%;animation:blink 2s infinite; }
     .s-dev { color: var(--gold); }
     .s-dev::before { content:''; width:5px;height:5px;background:var(--gold);border-radius:50%;animation:blink 2s infinite; }
-
     .pc-cat { font-size: .7rem; color: var(--dim); font-weight: 600; letter-spacing: .3px; }
 
-    /* ══════════════════════════
-       MOCKUP UIs
-    ══════════════════════════ */
+    /* Other projects — list grid */
+    .proj-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
 
-    /* ─ thebehindlab dashboard ─ */
+    .proj-item {
+      padding: 22px 24px;
+      border-radius: 14px;
+      background: var(--bg2);
+      border: 1px solid var(--border2);
+      transition: all .22s;
+      position: relative;
+      overflow: hidden;
+    }
+    .proj-item::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .proj-item:hover { border-color: rgba(201,162,39,.25); transform: translateY(-3px); }
+    .proj-item:hover::before { opacity: 1; }
+
+    .pi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .pi-left { display: flex; align-items: center; gap: 11px; }
+    .pi-icon { font-size: 1.25rem; }
+    .pi-name { font-size: .95rem; font-weight: 800; }
+    .pi-desc { font-size: .8rem; color: var(--muted); line-height: 1.65; margin-bottom: 14px; }
+    .pi-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 13px; }
+    .pi-bottom { display: flex; align-items: center; justify-content: space-between; }
+
+    /* ══════════════ ABOUT ══════════════ */
+    #sobre {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .about-copy p {
+      font-size: .92rem;
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 18px;
+    }
+
+    .gold-bar { width: 36px; height: 3px; background: linear-gradient(90deg, var(--gold), transparent); margin: 20px 0 28px; border-radius: 2px; }
+
+    .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .stat-cell {
+      padding: 24px 20px;
+      border-radius: 14px;
+      background: var(--bg3);
+      border: 1px solid var(--border2);
+      transition: all .22s;
+    }
+    .stat-cell:hover { border-color: rgba(201,162,39,.3); transform: translateY(-3px); }
+
+    .stat-num {
+      font-family: "Fraunces", serif;
+      font-size: 2.8rem;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 6px;
+      letter-spacing: -2px;
+    }
+    .stat-label { font-size: .78rem; color: var(--muted); line-height: 1.4; }
+
+    /* ══════════════ CONTACT ══════════════ */
+    #contato { text-align: center; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 56px;
+    }
+
+    .ccard {
+      padding: 28px 18px;
+      border-radius: 14px;
+      background: var(--bg2);
+      border: 1px solid var(--border2);
+      text-decoration: none;
+      color: var(--text);
+      transition: all .22s;
+    }
+    .ccard:hover {
+      border-color: rgba(201,162,39,.35);
+      background: rgba(201,162,39,.04);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,0,0,.4);
+    }
+    .cc-icon { font-size: 1.8rem; display: block; margin-bottom: 12px; }
+    .cc-name { font-weight: 800; font-size: .9rem; margin-bottom: 5px; }
+    .cc-val  { font-size: .78rem; color: var(--dim); }
+
+    /* ══════════════ FOOTER ══════════════ */
+    footer { padding: 40px 32px; text-align: center; border-top: 1px solid var(--border); }
+    footer p { font-size: .8rem; color: var(--dim); line-height: 1.9; }
+
+    /* ══════════════ MOCKUP UIs ══════════════ */
+
+    /* thebehindlab */
     .mock-behind {
       height: 220px;
       background: #0a0a0a;
@@ -588,17 +593,8 @@
       flex-shrink: 0;
     }
 
-    .si-logo {
-      width: 28px; height: 28px;
-      background: linear-gradient(135deg, #7c3aed, #06b6d4);
-      border-radius: 7px;
-      margin-bottom: 4px;
-    }
-
-    .si-item {
-      width: 28px; height: 7px;
-      border-radius: 3px;
-    }
+    .si-logo { width: 28px; height: 28px; background: linear-gradient(135deg, #7c3aed, #06b6d4); border-radius: 7px; margin-bottom: 4px; }
+    .si-item { border-radius: 3px; }
 
     .mock-main { flex: 1; padding: 14px 16px; overflow: hidden; }
 
@@ -609,202 +605,22 @@
       margin-bottom: 14px;
     }
 
-    .mock-title-txt {
-      height: 7px;
-      width: 90px;
-      border-radius: 3px;
-      background: #2a2a2a;
-    }
+    .mock-title-txt { height: 7px; width: 90px; border-radius: 3px; background: #2a2a2a; }
+    .mock-avatar { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, #7c3aed44, #06b6d444); border: 1px solid #7c3aed44; }
 
-    .mock-avatar {
-      width: 22px; height: 22px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #7c3aed44, #06b6d444);
-      border: 1px solid #7c3aed44;
-    }
+    .mock-cards-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
 
-    .mock-cards-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .mock-stat {
-      background: #111;
-      border: 1px solid #1e1e1e;
-      border-radius: 8px;
-      padding: 8px 10px;
-    }
-
+    .mock-stat { background: #111; border: 1px solid #1e1e1e; border-radius: 8px; padding: 8px 10px; }
     .ms-num { height: 10px; width: 40px; border-radius: 3px; background: #7c3aed55; margin-bottom: 5px; }
     .ms-label { height: 5px; width: 60px; border-radius: 2px; background: #2a2a2a; }
 
     .mock-tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
-
-    .mock-tool {
-      background: #111;
-      border: 1px solid #1e1e1e;
-      border-radius: 8px;
-      padding: 8px 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .mt-icon {
-      width: 16px; height: 16px;
-      border-radius: 4px;
-      background: linear-gradient(135deg, #7c3aed55, #06b6d444);
-    }
-
+    .mock-tool { background: #111; border: 1px solid #1e1e1e; border-radius: 8px; padding: 8px; display: flex; flex-direction: column; gap: 5px; }
+    .mt-icon { width: 16px; height: 16px; border-radius: 4px; background: linear-gradient(135deg, #7c3aed55, #06b6d444); }
     .mt-line1 { height: 5px; width: 100%; border-radius: 2px; background: #252525; }
     .mt-line2 { height: 4px; width: 70%; border-radius: 2px; background: #1e1e1e; }
 
-    /* ─ Affiliate Autopilot ─ */
-    .mock-affiliate {
-      height: 180px;
-      background: #0a0a0a;
-      border-bottom: 1px solid #1e1e1e;
-      padding: 16px;
-      overflow: hidden;
-    }
-
-    .mock-pipeline {
-      display: flex;
-      align-items: center;
-      gap: 0;
-      margin-bottom: 14px;
-    }
-
-    .pipe-step {
-      flex: 1;
-      background: #131313;
-      border: 1px solid #2a2a2a;
-      border-radius: 8px;
-      padding: 8px 10px;
-      text-align: center;
-    }
-
-    .pipe-icon { height: 14px; width: 14px; border-radius: 3px; margin: 0 auto 4px; }
-    .pipe-label { height: 4px; width: 80%; border-radius: 2px; background: #2a2a2a; margin: 0 auto; }
-
-    .pipe-arrow {
-      width: 16px;
-      height: 2px;
-      background: linear-gradient(90deg, #c9a22744, transparent);
-      flex-shrink: 0;
-    }
-
-    .mock-progress {
-      background: #131313;
-      border: 1px solid #2a2a2a;
-      border-radius: 8px;
-      padding: 10px 12px;
-    }
-
-    .prog-bar-bg {
-      height: 5px;
-      background: #1e1e1e;
-      border-radius: 3px;
-      overflow: hidden;
-      margin-top: 8px;
-    }
-
-    .prog-bar-fill {
-      height: 100%;
-      width: 68%;
-      background: linear-gradient(90deg, var(--gold-d), var(--gold));
-      border-radius: 3px;
-      animation: prog 3s ease-in-out infinite alternate;
-    }
-
-    @keyframes prog { from { width: 30% } to { width: 80% } }
-
-    .prog-row { display: flex; justify-content: space-between; align-items: center; }
-    .prog-txt { height: 5px; width: 80px; border-radius: 2px; background: #2a2a2a; }
-    .prog-pct { height: 5px; width: 24px; border-radius: 2px; background: var(--gold-d); }
-
-    /* ─ Radar ─ */
-    .mock-radar {
-      height: 200px;
-      background: #0a0a0a;
-      border-bottom: 1px solid #1e1e1e;
-      padding: 14px 16px;
-      overflow: hidden;
-    }
-
-    .radar-topbar {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .radar-filter {
-      height: 22px;
-      flex: 1;
-      background: #131313;
-      border: 1px solid #2a2a2a;
-      border-radius: 6px;
-    }
-
-    .radar-btn {
-      height: 22px;
-      width: 50px;
-      background: rgba(201,162,39,.15);
-      border: 1px solid rgba(201,162,39,.25);
-      border-radius: 6px;
-    }
-
-    .radar-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .radar-chart-area {
-      background: #0f0f0f;
-      border: 1px solid #1e1e1e;
-      border-radius: 8px;
-      padding: 10px;
-      display: flex;
-      align-items: flex-end;
-      gap: 5px;
-      height: 120px;
-    }
-
-    .chart-bar {
-      flex: 1;
-      border-radius: 3px 3px 0 0;
-      background: linear-gradient(0deg, var(--gold-d), var(--gold));
-      opacity: .6;
-      transition: height .3s;
-    }
-
-    .chart-bar.hi { opacity: 1; }
-
-    .radar-products {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .prod-row {
-      background: #0f0f0f;
-      border: 1px solid #1e1e1e;
-      border-radius: 7px;
-      padding: 7px 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .prod-thumb { width: 20px; height: 20px; border-radius: 4px; background: #2a2a2a; flex-shrink: 0; }
-    .prod-lines { flex: 1; }
-    .prod-l1 { height: 5px; width: 100%; background: #252525; border-radius: 2px; margin-bottom: 3px; }
-    .prod-l2 { height: 4px; width: 60%; background: var(--gold-d); border-radius: 2px; opacity: .5; }
-
-    /* ─ Universe Pro ─ */
+    /* Universe Pro */
     .mock-universe {
       height: 200px;
       background: #080810;
@@ -841,11 +657,7 @@
       overflow: hidden;
     }
 
-    .univ-gradient {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, #1a0a2e44, #0a1a3044);
-    }
+    .univ-gradient { position: absolute; inset: 0; background: linear-gradient(135deg, #1a0a2e44, #0a1a3044); }
 
     .univ-play {
       width: 32px; height: 32px;
@@ -855,7 +667,6 @@
       display: flex; align-items: center; justify-content: center;
       position: relative; z-index: 1;
     }
-
     .univ-play::after {
       content: '';
       width: 0; height: 0;
@@ -865,223 +676,107 @@
       margin-left: 2px;
     }
 
-    .univ-sidebar {
-      width: 90px;
-      background: #0c0c18;
-      border-left: 1px solid #1e1e2e;
-      padding: 12px 8px;
-    }
+    .univ-sidebar { width: 90px; background: #0c0c18; border-left: 1px solid #1e1e2e; padding: 12px 8px; }
 
-    .chat-msg {
-      background: #141420;
-      border-radius: 6px;
-      padding: 5px 7px;
-      margin-bottom: 6px;
-    }
-
+    .chat-msg { background: #141420; border-radius: 6px; padding: 5px 7px; margin-bottom: 6px; }
     .chat-name { height: 4px; width: 40px; background: #7c3aed66; border-radius: 2px; margin-bottom: 3px; }
     .chat-line { height: 3px; border-radius: 2px; background: #2a2a3a; }
 
-    /* ─ Advogado ─ */
-    .mock-advogado {
-      height: 170px;
-      background: #f8f6f0;
-      border-bottom: 1px solid #ddd;
+    /* Affiliate Autopilot */
+    .mock-affiliate {
+      height: 160px;
+      background: #0a0a0a;
+      border-bottom: 1px solid #1e1e1e;
+      padding: 16px;
       overflow: hidden;
     }
 
-    .adv-nav {
-      background: #1a1a1a;
-      padding: 8px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    .mock-pipeline { display: flex; align-items: center; gap: 0; margin-bottom: 14px; }
+
+    .pipe-step { flex: 1; background: #131313; border: 1px solid #2a2a2a; border-radius: 8px; padding: 8px 10px; text-align: center; }
+    .pipe-icon { height: 14px; width: 14px; border-radius: 3px; margin: 0 auto 4px; }
+    .pipe-label { height: 4px; width: 80%; border-radius: 2px; background: #2a2a2a; margin: 0 auto; }
+    .pipe-arrow { width: 16px; height: 2px; background: linear-gradient(90deg, #c9a22744, transparent); flex-shrink: 0; }
+
+    .mock-progress { background: #131313; border: 1px solid #2a2a2a; border-radius: 8px; padding: 10px 12px; }
+    .prog-bar-bg { height: 5px; background: #1e1e1e; border-radius: 3px; overflow: hidden; margin-top: 8px; }
+    .prog-bar-fill { height: 100%; width: 68%; background: linear-gradient(90deg, var(--gold-d), var(--gold)); border-radius: 3px; animation: prog 3s ease-in-out infinite alternate; }
+    .prog-row { display: flex; justify-content: space-between; align-items: center; }
+    .prog-txt { height: 5px; width: 80px; border-radius: 2px; background: #2a2a2a; }
+    .prog-pct { height: 5px; width: 24px; border-radius: 2px; background: var(--gold-d); }
+
+    /* Radar */
+    .mock-radar {
+      height: 180px;
+      background: #0a0a0a;
+      border-bottom: 1px solid #1e1e1e;
+      padding: 14px 16px;
+      overflow: hidden;
     }
 
+    .radar-topbar { display: flex; gap: 8px; margin-bottom: 12px; }
+    .radar-filter { height: 22px; flex: 1; background: #131313; border: 1px solid #2a2a2a; border-radius: 6px; }
+    .radar-btn { height: 22px; width: 50px; background: rgba(201,162,39,.15); border: 1px solid rgba(201,162,39,.25); border-radius: 6px; }
+
+    .radar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .radar-chart-area { background: #0f0f0f; border: 1px solid #1e1e1e; border-radius: 8px; padding: 10px; display: flex; align-items: flex-end; gap: 5px; height: 100px; }
+    .chart-bar { flex: 1; border-radius: 3px 3px 0 0; background: linear-gradient(0deg, var(--gold-d), var(--gold)); opacity: .6; }
+    .chart-bar.hi { opacity: 1; }
+
+    .radar-products { display: flex; flex-direction: column; gap: 6px; }
+    .prod-row { background: #0f0f0f; border: 1px solid #1e1e1e; border-radius: 7px; padding: 7px 10px; display: flex; align-items: center; gap: 8px; }
+    .prod-thumb { width: 20px; height: 20px; border-radius: 4px; background: #2a2a2a; flex-shrink: 0; }
+    .prod-lines { flex: 1; }
+    .prod-l1 { height: 5px; width: 100%; background: #252525; border-radius: 2px; margin-bottom: 3px; }
+    .prod-l2 { height: 4px; width: 60%; background: var(--gold-d); border-radius: 2px; opacity: .5; }
+
+    /* Advogado */
+    .mock-advogado { height: 160px; background: #f8f6f0; border-bottom: 1px solid #ddd; overflow: hidden; }
+    .adv-nav { background: #1a1a1a; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; }
     .adv-logo-bar { display: flex; align-items: center; gap: 6px; }
     .adv-logo-icon { width: 16px; height: 16px; background: #c9a227; border-radius: 3px; }
     .adv-logo-txt { height: 5px; width: 60px; background: #444; border-radius: 2px; }
     .adv-nav-items { display: flex; gap: 8px; }
     .adv-nav-item { height: 4px; width: 28px; background: #333; border-radius: 2px; }
-
-    .adv-hero {
-      padding: 14px 16px;
-      background: linear-gradient(135deg, #1a1a1a 0%, #2a2218 100%);
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
+    .adv-hero { padding: 14px 16px; background: linear-gradient(135deg, #1a1a1a 0%, #2a2218 100%); display: flex; align-items: center; gap: 14px; }
     .adv-content { flex: 1; }
     .adv-badge-fake { height: 10px; width: 80px; background: rgba(201,162,39,.3); border-radius: 100px; margin-bottom: 8px; }
     .adv-h { height: 9px; width: 160px; background: #f0ead8; border-radius: 3px; margin-bottom: 5px; }
     .adv-h2 { height: 7px; width: 120px; background: #888; border-radius: 3px; margin-bottom: 12px; }
     .adv-btn-fake { height: 18px; width: 80px; background: var(--gold); border-radius: 5px; }
+    .adv-img-placeholder { width: 80px; height: 80px; background: linear-gradient(135deg, #2a2a2a, #1a1a1a); border-radius: 8px; border: 1px solid #333; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; }
 
-    .adv-img-placeholder {
-      width: 80px; height: 80px;
-      background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
-      border-radius: 8px;
-      border: 1px solid #333;
-      flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.6rem;
-    }
-
-    /* ─ CompRe Rural ─ */
-    .mock-rural {
-      height: 180px;
-      background: #0a0e0a;
-      border-bottom: 1px solid #1e1e1e;
-      padding: 14px;
-      overflow: hidden;
-    }
-
-    .rural-searchbar {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .rural-search {
-      flex: 1;
-      height: 24px;
-      background: #141a14;
-      border: 1px solid #2a3a2a;
-      border-radius: 6px;
-    }
-
-    .rural-search-btn {
-      height: 24px;
-      width: 40px;
-      background: rgba(74,222,128,.15);
-      border: 1px solid rgba(74,222,128,.25);
-      border-radius: 6px;
-    }
-
+    /* CompRe Rural */
+    .mock-rural { height: 160px; background: #0a0e0a; border-bottom: 1px solid #1e1e1e; padding: 14px; overflow: hidden; }
+    .rural-searchbar { display: flex; gap: 6px; margin-bottom: 12px; }
+    .rural-search { flex: 1; height: 24px; background: #141a14; border: 1px solid #2a3a2a; border-radius: 6px; }
+    .rural-search-btn { height: 24px; width: 40px; background: rgba(74,222,128,.15); border: 1px solid rgba(74,222,128,.25); border-radius: 6px; }
     .rural-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-
-    .rural-card {
-      background: #0f160f;
-      border: 1px solid #1e2a1e;
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
+    .rural-card { background: #0f160f; border: 1px solid #1e2a1e; border-radius: 8px; overflow: hidden; }
     .rural-img { height: 50px; background: linear-gradient(135deg, #1a2a1a, #0a1a0a); display: flex; align-items: center; justify-content: center; font-size: 1rem; }
     .rural-info { padding: 6px 7px; }
     .rural-price { height: 6px; width: 55px; background: rgba(74,222,128,.4); border-radius: 2px; margin-bottom: 4px; }
     .rural-loc { height: 4px; width: 40px; background: #2a3a2a; border-radius: 2px; }
 
-    /* ══════════════════════════
-       ABOUT
-    ══════════════════════════ */
-    #sobre {
-      background: var(--bg2);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .about-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: center;
-    }
-
-    .about-copy p {
-      font-size: .93rem;
-      color: var(--muted);
-      line-height: 1.85;
-      margin-bottom: 18px;
-    }
-
-    .stat-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    .stat-cell {
-      padding: 24px 20px;
-      border-radius: 14px;
-      background: var(--bg3);
-      border: 1px solid var(--border2);
-      transition: all .22s;
-    }
-
-    .stat-cell:hover {
-      border-color: rgba(201,162,39,.3);
-      transform: translateY(-3px);
-    }
-
-    .stat-num {
-      font-family: "Fraunces", serif;
-      font-size: 2.6rem;
-      font-weight: 900;
-      line-height: 1;
-      margin-bottom: 6px;
-      letter-spacing: -2px;
-    }
-
-    .stat-label { font-size: .78rem; color: var(--muted); line-height: 1.4; }
-
-    /* ══════════════════════════
-       CONTACT
-    ══════════════════════════ */
-    #contato { text-align: center; }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-top: 56px;
-    }
-
-    .ccard {
-      padding: 28px 18px;
-      border-radius: 14px;
-      background: var(--bg2);
-      border: 1px solid var(--border2);
-      text-decoration: none;
-      color: var(--text);
-      transition: all .22s;
-    }
-
-    .ccard:hover {
-      border-color: rgba(201,162,39,.35);
-      background: rgba(201,162,39,.04);
-      transform: translateY(-4px);
-      box-shadow: 0 16px 40px rgba(0,0,0,.4);
-    }
-
-    .cc-icon { font-size: 1.8rem; display: block; margin-bottom: 12px; }
-    .cc-name { font-weight: 800; font-size: .9rem; margin-bottom: 5px; }
-    .cc-val  { font-size: .78rem; color: var(--dim); }
-
-    /* ══════════════════════════
-       FOOTER
-    ══════════════════════════ */
-    footer {
-      padding: 40px 32px;
-      text-align: center;
-      border-top: 1px solid var(--border);
-    }
-
-    footer p { font-size: .8rem; color: var(--dim); line-height: 1.9; }
-
-    /* ══════════════════════════
-       RESPONSIVE
-    ══════════════════════════ */
+    /* ══════════════ RESPONSIVE ══════════════ */
     @media (max-width: 900px) {
-      .hero-layout { grid-template-columns: 1fr; }
-      .hero-right { display: none; }
-      .bento { display: flex; flex-direction: column; }
-      .pcard-lg, .pcard-sm, .pcard-md { grid-column: span 1; }
+      .hero-layout { grid-template-columns: 1fr; gap: 40px; }
+      .hero-right { order: -1; }
+      .hero-stats { grid-template-columns: repeat(4, 1fr); }
+      .featured-row { grid-template-columns: 1fr; }
+      .proj-list { grid-template-columns: 1fr; }
       .about-layout { grid-template-columns: 1fr; gap: 48px; }
       .contact-grid { grid-template-columns: repeat(2, 1fr); }
       .contact-grid .ccard:last-child { grid-column: span 2; }
       .nav-links { display: none; }
+      .skills-top { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-stats { grid-template-columns: 1fr 1fr; }
+      .hero-name { letter-spacing: -4px; }
+      .page-title { letter-spacing: -3px; }
     }
   </style>
 </head>
@@ -1092,10 +787,10 @@
     <div class="nav-inner">
       <a href="#" class="logo g">KF.</a>
       <ul class="nav-links">
-        <li><a href="#sobre" data-en="About">Sobre</a></li>
-        <li><a href="#skills" data-en="Skills">Skills</a></li>
+        <li><a href="#skills"   data-en="Skills">Skills</a></li>
         <li><a href="#projetos" data-en="Projects">Projetos</a></li>
-        <li><a href="#contato" data-en="Contact">Contato</a></li>
+        <li><a href="#sobre"    data-en="About">Sobre</a></li>
+        <li><a href="#contato"  data-en="Contact">Contato</a></li>
       </ul>
       <div style="display:flex;gap:10px;align-items:center;">
         <button id="lang-toggle" class="lang-btn" onclick="toggleLang()">EN</button>
@@ -1117,11 +812,12 @@
             <span data-en="Available for new projects">Disponível para novos projetos</span>
           </div>
 
-          <h1>
-            Kauã<br />
-            <span class="g">Ferreira</span><br />
-            <span style="color:var(--muted);font-size:60%;font-weight:300;letter-spacing:-1px;font-style:italic;">FullStack Dev.</span>
-          </h1>
+          <div class="hero-name">
+            Kauã<br>
+            <span class="g">Ferreira</span><span style="color:var(--gold)">.</span>
+          </div>
+
+          <div class="hero-sub">FullStack Developer</div>
 
           <p class="hero-desc" data-en="I build complete web applications from scratch to deploy — solid architecture, converting interfaces and code that scales.">
             Construo aplicações web completas do zero ao deploy — arquitetura sólida, interface que converte e código que escala.
@@ -1134,45 +830,22 @@
         </div>
 
         <div class="hero-right reveal" style="transition-delay:.2s;">
-          <div class="hero-mockup-wrap">
-            <div class="browser">
-              <div class="browser-bar">
-                <div class="dots">
-                  <span class="dot dot-r"></span>
-                  <span class="dot dot-y"></span>
-                  <span class="dot dot-g"></span>
-                </div>
-                <div class="url-bar">thebehindlab.com/dashboard</div>
-              </div>
-              <div class="browser-body">
-                <div class="mock-behind">
-                  <div class="mock-sidebar">
-                    <div class="si-logo"></div>
-                    <div class="si-item" style="background:#7c3aed44;height:20px;border-radius:5px;width:28px;"></div>
-                    <div class="si-item" style="background:#2a2a2a;height:7px;width:24px;"></div>
-                    <div class="si-item" style="background:#2a2a2a;height:7px;width:24px;"></div>
-                    <div class="si-item" style="background:#2a2a2a;height:7px;width:24px;"></div>
-                    <div class="si-item" style="background:#2a2a2a;height:7px;width:24px;margin-top:auto;"></div>
-                  </div>
-                  <div class="mock-main">
-                    <div class="mock-topbar">
-                      <div class="mock-title-txt"></div>
-                      <div class="mock-avatar"></div>
-                    </div>
-                    <div class="mock-cards-row">
-                      <div class="mock-stat"><div class="ms-num"></div><div class="ms-label"></div></div>
-                      <div class="mock-stat"><div class="ms-num" style="background:#06b6d455;"></div><div class="ms-label"></div></div>
-                      <div class="mock-stat"><div class="ms-num" style="background:#c9a22755;"></div><div class="ms-label"></div></div>
-                    </div>
-                    <div class="mock-tools">
-                      <div class="mock-tool"><div class="mt-icon"></div><div class="mt-line1"></div><div class="mt-line2"></div></div>
-                      <div class="mock-tool"><div class="mt-icon" style="background:linear-gradient(135deg,#06b6d444,#7c3aed44);"></div><div class="mt-line1"></div><div class="mt-line2"></div></div>
-                      <div class="mock-tool"><div class="mt-icon" style="background:linear-gradient(135deg,#c9a22744,#7c3aed44);"></div><div class="mt-line1"></div><div class="mt-line2"></div></div>
-                      <div class="mock-tool"><div class="mt-icon" style="background:linear-gradient(135deg,#7c3aed44,#06b6d444);"></div><div class="mt-line1"></div><div class="mt-line2"></div></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+          <div class="hero-stats">
+            <div class="hstat">
+              <div class="hstat-num g">6+</div>
+              <div class="hstat-label" data-en="Completed Projects">Projetos concluídos</div>
+            </div>
+            <div class="hstat">
+              <div class="hstat-num g">2+</div>
+              <div class="hstat-label" data-en="Years of experience">Anos de experiência</div>
+            </div>
+            <div class="hstat">
+              <div class="hstat-num g">12+</div>
+              <div class="hstat-label" data-en="Technologies in stack">Tecnologias no stack</div>
+            </div>
+            <div class="hstat">
+              <div class="hstat-num g">∞</div>
+              <div class="hstat-label" data-en="Drive to learn">Vontade de aprender</div>
             </div>
           </div>
         </div>
@@ -1184,42 +857,52 @@
   <!-- SKILLS -->
   <section id="skills">
     <div class="container">
-      <div class="skills-header reveal">
-        <span class="eyebrow" data-en="// technologies">// tecnologias</span>
-        <h2 class="sec-title" data-en="Full Stack">Stack completo</h2>
-        <p class="sec-desc" style="margin:0 auto;" data-en="From database to deploy, with the right tools for each layer.">Do banco de dados ao deploy, com as ferramentas certas para cada camada.</p>
+      <div class="skills-top reveal">
+        <div>
+          <span class="eyebrow" data-en="// technologies">// tecnologias</span>
+          <div class="page-title" data-en="SKILLS.">SKILLS.</div>
+        </div>
+        <div class="skill-tabs">
+          <button class="skill-tab active" onclick="filterSkills('all',this)" data-en="All">Todos</button>
+          <button class="skill-tab" onclick="filterSkills('frontend',this)">Frontend</button>
+          <button class="skill-tab" onclick="filterSkills('backend',this)">Backend</button>
+          <button class="skill-tab" onclick="filterSkills('tools',this)">Tools</button>
+        </div>
       </div>
-      <div class="skills-grid reveal">
-        <div class="skill-pill"><span>⚛️</span> React</div>
-        <div class="skill-pill"><span>▲</span> Next.js</div>
-        <div class="skill-pill"><span>🟩</span> Node.js</div>
-        <div class="skill-pill"><span>🔷</span> TypeScript</div>
-        <div class="skill-pill"><span>☕</span> Java</div>
-        <div class="skill-pill"><span>🎨</span> Tailwind CSS</div>
-        <div class="skill-pill"><span>🗄️</span> Prisma ORM</div>
-        <div class="skill-pill"><span>🐘</span> PostgreSQL</div>
-        <div class="skill-pill"><span>🤖</span> Claude AI</div>
-        <div class="skill-pill"><span>🎬</span> FFmpeg</div>
-        <div class="skill-pill"><span>🐙</span> Git & GitHub</div>
-        <div class="skill-pill"><span>🚀</span> Vercel & Railway</div>
+      <div class="skill-grid reveal" style="transition-delay:.1s;">
+        <div class="skill-card" data-cat="frontend"><span class="skill-icon">⚛️</span> React</div>
+        <div class="skill-card" data-cat="frontend"><span class="skill-icon">▲</span> Next.js</div>
+        <div class="skill-card" data-cat="frontend"><span class="skill-icon">🎨</span> Tailwind CSS</div>
+        <div class="skill-card" data-cat="frontend"><span class="skill-icon">🔷</span> TypeScript</div>
+        <div class="skill-card" data-cat="backend"><span class="skill-icon">🟩</span> Node.js</div>
+        <div class="skill-card" data-cat="backend"><span class="skill-icon">☕</span> Java</div>
+        <div class="skill-card" data-cat="backend"><span class="skill-icon">🗄️</span> Prisma ORM</div>
+        <div class="skill-card" data-cat="backend"><span class="skill-icon">🐘</span> PostgreSQL</div>
+        <div class="skill-card" data-cat="tools"><span class="skill-icon">🤖</span> Claude AI</div>
+        <div class="skill-card" data-cat="tools"><span class="skill-icon">🎬</span> FFmpeg</div>
+        <div class="skill-card" data-cat="tools"><span class="skill-icon">🐙</span> Git & GitHub</div>
+        <div class="skill-card" data-cat="tools"><span class="skill-icon">🚀</span> Vercel & Railway</div>
       </div>
     </div>
   </section>
 
-  <!-- PROJETOS -->
+  <!-- PROJECTS -->
   <section id="projetos">
     <div class="container">
+
       <div class="reveal">
         <span class="eyebrow" data-en="// projects">// projetos</span>
-        <h2 class="sec-title" data-en="What I've built">O que construí</h2>
-        <p class="sec-desc" data-en="Real products — from scratch to deploy, with complete stack and unique identity.">Produtos reais — do zero ao deploy, com stack completa e identidade própria.</p>
-        <div class="gold-bar"></div>
+        <div class="page-title" data-en="PROJECTS.">PROJECTS.</div>
+        <p class="sec-desc" data-en="Real products — from scratch to deploy, with complete stack and unique identity.">
+          Produtos reais — do zero ao deploy, com stack completa e identidade própria.
+        </p>
       </div>
 
-      <div class="bento">
+      <!-- Featured: thebehindlab + Universe Pro -->
+      <div class="featured-row">
 
-        <!-- thebehindlab — GRANDE -->
-        <div class="pcard pcard-lg pcard-hero reveal">
+        <!-- thebehindlab -->
+        <div class="pcard pcard-hero reveal">
           <div class="pc-mockup">
             <div class="mock-behind">
               <div class="mock-sidebar">
@@ -1255,7 +938,7 @@
           <div class="pc-info">
             <div class="pc-top">
               <div class="pc-icon">🌙</div>
-              <a href="https://thebehindlab.com" target="_blank" class="pc-link">↗</a>
+              <a href="https://thebehindlab.com" target="_blank" rel="noopener noreferrer" class="pc-link">↗</a>
             </div>
             <div class="pc-name">thebehindlab</div>
             <div class="pc-desc" data-en="Full AI SaaS platform for digital entrepreneurs. Generates products, scripts, copies and images with AI. System with authentication, dashboard, checkout and affiliate panel.">Plataforma SaaS completa de IA para empreendedores digitais. Gera produtos, scripts, copies e imagens com IA. Sistema com autenticação, dashboard, checkout e painel de afiliados.</div>
@@ -1274,112 +957,8 @@
           </div>
         </div>
 
-        <!-- Affiliate Autopilot -->
-        <div class="pcard pcard-sm reveal">
-          <div class="pc-mockup">
-            <div class="mock-affiliate">
-              <div class="mock-pipeline">
-                <div class="pipe-step">
-                  <div class="pipe-icon" style="background:#7c3aed55;"></div>
-                  <div class="pipe-label"></div>
-                </div>
-                <div class="pipe-arrow"></div>
-                <div class="pipe-step">
-                  <div class="pipe-icon" style="background:#06b6d444;"></div>
-                  <div class="pipe-label"></div>
-                </div>
-                <div class="pipe-arrow"></div>
-                <div class="pipe-step">
-                  <div class="pipe-icon" style="background:#c9a22744;"></div>
-                  <div class="pipe-label"></div>
-                </div>
-                <div class="pipe-arrow"></div>
-                <div class="pipe-step">
-                  <div class="pipe-icon" style="background:#4ade8044;"></div>
-                  <div class="pipe-label"></div>
-                </div>
-              </div>
-              <div class="mock-progress">
-                <div class="prog-row">
-                  <div class="prog-txt"></div>
-                  <div class="prog-pct"></div>
-                </div>
-                <div class="prog-bar-bg">
-                  <div class="prog-bar-fill"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="pc-info">
-            <div class="pc-top">
-              <div class="pc-icon">🎬</div>
-              <span class="pc-link" style="opacity:.4;cursor:default;">🔒</span>
-            </div>
-            <div class="pc-name">Affiliate Autopilot</div>
-            <div class="pc-desc" data-en="Automatically creates affiliate videos. Claude writes the script, DALL-E generates the scenes, TTS narrates and FFmpeg assembles the final MP4.">Cria vídeos de afiliados automaticamente. Claude escreve o roteiro, DALL-E gera as cenas, TTS narra e FFmpeg monta o MP4 final.</div>
-            <div class="pc-tags">
-              <span class="tag tg">Claude AI</span>
-              <span class="tag tg">OpenAI</span>
-              <span class="tag td">Node.js</span>
-              <span class="tag td">FFmpeg</span>
-            </div>
-            <div class="pc-bottom">
-              <span class="status s-dev" data-en="In Development">Desenvolvimento</span>
-              <span class="pc-cat" data-en="Automation · AI">Automação · IA</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Radar Produto Lucrativo -->
-        <div class="pcard pcard-md reveal">
-          <div class="pc-mockup">
-            <div class="mock-radar">
-              <div class="radar-topbar">
-                <div class="radar-filter"></div>
-                <div class="radar-filter" style="max-width:80px;"></div>
-                <div class="radar-btn"></div>
-              </div>
-              <div class="radar-grid">
-                <div class="radar-chart-area">
-                  <div class="chart-bar" style="height:40%;"></div>
-                  <div class="chart-bar hi" style="height:75%;"></div>
-                  <div class="chart-bar" style="height:55%;"></div>
-                  <div class="chart-bar hi" style="height:90%;"></div>
-                  <div class="chart-bar" style="height:60%;"></div>
-                  <div class="chart-bar hi" style="height:80%;"></div>
-                  <div class="chart-bar" style="height:45%;"></div>
-                </div>
-                <div class="radar-products">
-                  <div class="prod-row"><div class="prod-thumb"></div><div class="prod-lines"><div class="prod-l1"></div><div class="prod-l2"></div></div></div>
-                  <div class="prod-row"><div class="prod-thumb" style="background:#1e2a1e;"></div><div class="prod-lines"><div class="prod-l1"></div><div class="prod-l2"></div></div></div>
-                  <div class="prod-row"><div class="prod-thumb"></div><div class="prod-lines"><div class="prod-l1"></div><div class="prod-l2"></div></div></div>
-                  <div class="prod-row"><div class="prod-thumb" style="background:#2a2a1a;"></div><div class="prod-lines"><div class="prod-l1"></div><div class="prod-l2"></div></div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="pc-info">
-            <div class="pc-top">
-              <div class="pc-icon">📡</div>
-              <span class="pc-link" style="opacity:.4;cursor:default;">🔒</span>
-            </div>
-            <div class="pc-name">Radar Produto Lucrativo</div>
-            <div class="pc-desc" data-en="SaaS for product research in marketplaces. Dashboard with metrics, profitability analysis and advanced filters.">SaaS para pesquisa de produtos em marketplaces. Dashboard com métricas, análise de lucratividade e filtros avançados.</div>
-            <div class="pc-tags">
-              <span class="tag tg">Next.js</span>
-              <span class="tag tg">TypeScript</span>
-              <span class="tag td">Prisma</span>
-              <span class="tag td">PostgreSQL</span>
-            </div>
-            <div class="pc-bottom">
-              <span class="status s-dev" data-en="In Development">Desenvolvimento</span>
-              <span class="pc-cat" data-en="SaaS · E-commerce">SaaS · E-commerce</span>
-            </div>
-          </div>
-        </div>
-
         <!-- Universe Pro -->
-        <div class="pcard pcard-md reveal" style="transition-delay:.1s;">
+        <div class="pcard reveal" style="transition-delay:.1s;">
           <div class="pc-mockup">
             <div class="mock-universe">
               <div class="univ-main">
@@ -1420,102 +999,95 @@
           </div>
         </div>
 
-        <!-- Advogado -->
-        <div class="pcard pcard-sm reveal" style="transition-delay:.15s;">
-          <div class="pc-mockup">
-            <div class="mock-advogado">
-              <div class="adv-nav">
-                <div class="adv-logo-bar">
-                  <div class="adv-logo-icon"></div>
-                  <div class="adv-logo-txt"></div>
-                </div>
-                <div class="adv-nav-items">
-                  <div class="adv-nav-item"></div>
-                  <div class="adv-nav-item"></div>
-                  <div class="adv-nav-item"></div>
-                </div>
-              </div>
-              <div class="adv-hero">
-                <div class="adv-content">
-                  <div class="adv-badge-fake"></div>
-                  <div class="adv-h"></div>
-                  <div class="adv-h2"></div>
-                  <div class="adv-btn-fake"></div>
-                </div>
-                <div class="adv-img-placeholder">⚖️</div>
-              </div>
+      </div>
+
+      <!-- Other projects list -->
+      <div class="proj-list">
+
+        <!-- Affiliate Autopilot -->
+        <div class="proj-item reveal">
+          <div class="pi-top">
+            <div class="pi-left">
+              <span class="pi-icon">🎬</span>
+              <span class="pi-name">Affiliate Autopilot</span>
             </div>
+            <span class="pc-link" style="opacity:.35;cursor:default;pointer-events:none;">🔒</span>
           </div>
-          <div class="pc-info">
-            <div class="pc-top">
-              <div class="pc-icon">⚖️</div>
-              <span class="pc-link" style="opacity:.4;cursor:default;">🔒</span>
+          <div class="pi-desc" data-en="Automatically creates affiliate videos. Claude writes the script, DALL-E generates the scenes, TTS narrates and FFmpeg assembles the final MP4.">Cria vídeos de afiliados automaticamente. Claude escreve o roteiro, DALL-E gera as cenas, TTS narra e FFmpeg monta o MP4 final.</div>
+          <div class="pi-tags">
+            <span class="tag tg">Claude AI</span>
+            <span class="tag tg">OpenAI</span>
+            <span class="tag td">Node.js</span>
+            <span class="tag td">FFmpeg</span>
+          </div>
+          <div class="pi-bottom">
+            <span class="status s-dev" data-en="In Development">Desenvolvimento</span>
+            <span class="pc-cat" data-en="Automation · AI">Automação · IA</span>
+          </div>
+        </div>
+
+        <!-- Radar Produto Lucrativo -->
+        <div class="proj-item reveal" style="transition-delay:.05s;">
+          <div class="pi-top">
+            <div class="pi-left">
+              <span class="pi-icon">📡</span>
+              <span class="pi-name">Radar Produto Lucrativo</span>
             </div>
-            <div class="pc-name" data-en="Law Firm Website">Site de Advocacia</div>
-            <div class="pc-desc" data-en="High-conversion landing page for a law firm — services, testimonials, form and WhatsApp integration.">Landing page de alta conversão para escritório jurídico — serviços, depoimentos, formulário e WhatsApp integrado.</div>
-            <div class="pc-tags">
-              <span class="tag tg">Next.js</span>
-              <span class="tag tg">TypeScript</span>
-              <span class="tag td">Tailwind</span>
+            <span class="pc-link" style="opacity:.35;cursor:default;pointer-events:none;">🔒</span>
+          </div>
+          <div class="pi-desc" data-en="SaaS for product research in marketplaces. Dashboard with metrics, profitability analysis and advanced filters.">SaaS para pesquisa de produtos em marketplaces. Dashboard com métricas, análise de lucratividade e filtros avançados.</div>
+          <div class="pi-tags">
+            <span class="tag tg">Next.js</span>
+            <span class="tag tg">TypeScript</span>
+            <span class="tag td">Prisma</span>
+            <span class="tag td">PostgreSQL</span>
+          </div>
+          <div class="pi-bottom">
+            <span class="status s-dev" data-en="In Development">Desenvolvimento</span>
+            <span class="pc-cat" data-en="SaaS · E-commerce">SaaS · E-commerce</span>
+          </div>
+        </div>
+
+        <!-- Advogado -->
+        <div class="proj-item reveal" style="transition-delay:.1s;">
+          <div class="pi-top">
+            <div class="pi-left">
+              <span class="pi-icon">⚖️</span>
+              <span class="pi-name" data-en="Law Firm Website">Site de Advocacia</span>
             </div>
-            <div class="pc-bottom">
-              <span class="status s-live" data-en="Completed">Concluído</span>
-              <span class="pc-cat" data-en="Landing Page · Legal">Landing Page · Jurídico</span>
-            </div>
+            <span class="pc-link" style="opacity:.35;cursor:default;pointer-events:none;">🔒</span>
+          </div>
+          <div class="pi-desc" data-en="High-conversion landing page for a law firm — services, testimonials, form and WhatsApp integration.">Landing page de alta conversão para escritório jurídico — serviços, depoimentos, formulário e WhatsApp integrado.</div>
+          <div class="pi-tags">
+            <span class="tag tg">Next.js</span>
+            <span class="tag tg">TypeScript</span>
+            <span class="tag td">Tailwind</span>
+          </div>
+          <div class="pi-bottom">
+            <span class="status s-live" data-en="Completed">Concluído</span>
+            <span class="pc-cat" data-en="Landing Page · Legal">Landing Page · Jurídico</span>
           </div>
         </div>
 
         <!-- CompRe Rural -->
-        <div class="pcard pcard-lg reveal" style="transition-delay:.2s;">
-          <div class="pc-mockup">
-            <div class="mock-rural">
-              <div class="rural-searchbar">
-                <div class="rural-search"></div>
-                <div class="rural-search" style="max-width:90px;"></div>
-                <div class="rural-search-btn"></div>
-              </div>
-              <div class="rural-cards">
-                <div class="rural-card">
-                  <div class="rural-img">🌾</div>
-                  <div class="rural-info">
-                    <div class="rural-price"></div>
-                    <div class="rural-loc"></div>
-                  </div>
-                </div>
-                <div class="rural-card">
-                  <div class="rural-img">🏡</div>
-                  <div class="rural-info">
-                    <div class="rural-price"></div>
-                    <div class="rural-loc"></div>
-                  </div>
-                </div>
-                <div class="rural-card">
-                  <div class="rural-img">🌲</div>
-                  <div class="rural-info">
-                    <div class="rural-price"></div>
-                    <div class="rural-loc"></div>
-                  </div>
-                </div>
-              </div>
+        <div class="proj-item reveal" style="transition-delay:.15s;">
+          <div class="pi-top">
+            <div class="pi-left">
+              <span class="pi-icon">🌾</span>
+              <span class="pi-name">CompRe Rural</span>
             </div>
+            <span class="pc-link" style="opacity:.35;cursor:default;pointer-events:none;">🔒</span>
           </div>
-          <div class="pc-info">
-            <div class="pc-top">
-              <div class="pc-icon">🌾</div>
-              <span class="pc-link" style="opacity:.4;cursor:default;">🔒</span>
-            </div>
-            <div class="pc-name">CompRe Rural</div>
-            <div class="pc-desc" data-en="Rural real estate platform with property catalog, lead system, regional filters and integrated capture form.">Plataforma imobiliária rural com catálogo de propriedades, sistema de leads, filtros por região e formulário de captura integrado.</div>
-            <div class="pc-tags">
-              <span class="tag tg">Next.js</span>
-              <span class="tag tg">TypeScript</span>
-              <span class="tag td">Node.js</span>
-              <span class="tag td">Prisma</span>
-            </div>
-            <div class="pc-bottom">
-              <span class="status s-live" data-en="Completed">Concluído</span>
-              <span class="pc-cat" data-en="Demo · Real Estate">Demo · Imobiliário</span>
-            </div>
+          <div class="pi-desc" data-en="Rural real estate platform with property catalog, lead system, regional filters and integrated capture form.">Plataforma imobiliária rural com catálogo de propriedades, sistema de leads, filtros por região e formulário de captura integrado.</div>
+          <div class="pi-tags">
+            <span class="tag tg">Next.js</span>
+            <span class="tag tg">TypeScript</span>
+            <span class="tag td">Node.js</span>
+            <span class="tag td">Prisma</span>
+          </div>
+          <div class="pi-bottom">
+            <span class="status s-live" data-en="Completed">Concluído</span>
+            <span class="pc-cat" data-en="Demo · Real Estate">Demo · Imobiliário</span>
           </div>
         </div>
 
@@ -1529,14 +1101,11 @@
       <div class="about-layout">
         <div class="about-copy reveal">
           <span class="eyebrow" data-en="// about me">// sobre mim</span>
-          <h2 class="sec-title" data-en='Code with<br /><span class="g">real purpose</span>'>
-            Código com<br /><span class="g">propósito real</span>
-          </h2>
+          <div class="page-title" data-en="ABOUT ME.">ABOUT ME.</div>
           <div class="gold-bar"></div>
-          <br />
           <p data-en="I'm a FullStack developer focused on building digital products that solve real problems. I work with the full cycle — architecture, API, database, interface and deploy.">Sou um desenvolvedor FullStack focado em construir produtos digitais que resolvem problemas reais. Trabalho com todo o ciclo — arquitetura, API, banco de dados, interface e deploy.</p>
           <p data-en="I have experience in SaaS with AI, event platforms, institutional websites and complete management systems. Each project is treated with the care of a real product.">Tenho experiência em SaaS com IA, plataformas de eventos, sites institucionais e sistemas completos de gestão. Cada projeto é tratado com o cuidado de um produto de verdade.</p>
-          <a href="https://github.com/Kauafer" target="_blank" class="btn btn-gold" style="margin-top:8px;">Ver GitHub ↗</a>
+          <a href="https://github.com/Kauafer" target="_blank" class="btn btn-gold" style="margin-top:8px;" data-en="View GitHub ↗">Ver GitHub ↗</a>
         </div>
 
         <div class="stat-row reveal" style="transition-delay:.15s;">
@@ -1554,7 +1123,7 @@
           </div>
           <div class="stat-cell">
             <div class="stat-num g">∞</div>
-            <div class="stat-label" data-en="Willingness to learn">Vontade de aprender</div>
+            <div class="stat-label" data-en="Drive to learn">Vontade de aprender</div>
           </div>
         </div>
       </div>
@@ -1566,8 +1135,8 @@
     <div class="container">
       <div class="reveal" style="text-align:center;">
         <span class="eyebrow" data-en="// contact">// contato</span>
-        <h2 class="sec-title" data-en="Let's work together?">Vamos trabalhar juntos?</h2>
-        <p class="sec-desc" style="margin:0 auto;" data-en="Open to freelance, projects and opportunities. Send me a message.">Aberto a freelas, projetos e oportunidades. Me manda uma mensagem.</p>
+        <div class="page-title" style="text-align:center;" data-en="LET'S TALK.">VAMOS FALAR.</div>
+        <p class="sec-desc" style="margin:0 auto;text-align:center;" data-en="Open to freelance, projects and opportunities. Send me a message.">Aberto a freelas, projetos e oportunidades. Me manda uma mensagem.</p>
       </div>
 
       <div class="contact-grid reveal" style="transition-delay:.1s;">
@@ -1602,12 +1171,24 @@
   </footer>
 
   <script>
+    // Scroll reveal
     const obs = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
-    }, { threshold: 0.1 });
-
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.08 });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
+    // Skills filter
+    function filterSkills(cat, btn) {
+      document.querySelectorAll('.skill-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.skill-card').forEach(c => {
+        c.style.display = (cat === 'all' || c.dataset.cat === cat) ? '' : 'none';
+      });
+    }
+
+    // Language toggle
     let currentLang = 'pt';
 
     function toggleLang() {
