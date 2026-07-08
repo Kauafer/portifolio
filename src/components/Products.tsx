@@ -10,7 +10,7 @@ export function Products() {
         {t.products.map((product) => (
           <article
             key={product.id}
-            className="group flex flex-col rounded-lg border border-line bg-bg-panel/60 p-6 transition-all hover:-translate-y-0.5 hover:border-term/40 hover:shadow-glow"
+            className="group relative flex flex-col rounded-lg border border-line bg-bg-panel/60 p-6 transition-all hover:-translate-y-0.5 hover:border-term/40 hover:shadow-glow"
           >
             <div className="flex items-center justify-between">
               <h3 className="font-mono text-lg font-semibold text-fg">
@@ -36,6 +36,16 @@ export function Products() {
                 </span>
               ))}
             </div>
+
+            {product.href && (
+              <a
+                href={product.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={product.name}
+                className="absolute inset-0 rounded-lg"
+              />
+            )}
           </article>
         ))}
       </div>
