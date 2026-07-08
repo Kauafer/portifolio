@@ -147,6 +147,7 @@ export const content: Record<Lang, Content> = {
           'Plataforma B2B para gestão de serviços em campo: clientes, ordens de serviço, contratos, financeiro, estoque, emissão de NFSe, RBAC e dashboard.',
         role: 'concepção, arquitetura e build completo',
         stack: sharedProductsStack.scalio,
+        href: 'https://scalio.solutions',
       },
       {
         id: 'intense',
@@ -276,6 +277,7 @@ export const content: Record<Lang, Content> = {
           'B2B platform for field service management: clients, service orders, contracts, finance, inventory, invoice issuance (NFSe), RBAC and dashboards.',
         role: 'concept, architecture and full build',
         stack: sharedProductsStack.scalio,
+        href: 'https://scalio.solutions',
       },
       {
         id: 'intense',
