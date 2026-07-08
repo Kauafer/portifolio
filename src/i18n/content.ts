@@ -150,6 +150,16 @@ export const content: Record<Lang, Content> = {
         href: 'https://scalio.solutions',
       },
       {
+        id: 'scaliotrips',
+        name: 'ScalioTrips',
+        tagline: 'Blog de viagem monetizado com PDFs',
+        description:
+          'Blog de viagem 100% em inglês para público gringo, com PDFs de planejamento de viagem por cidade vendidos a $2 cada.',
+        role: 'concepção, arquitetura e build completo',
+        stack: sharedProductsStack.scaliotrips,
+        href: 'https://scalio.blog',
+      },
+      {
         id: 'intense',
         name: 'Intense',
         tagline: 'CRM/ERP para clínicas',
@@ -175,16 +185,6 @@ export const content: Record<Lang, Content> = {
           'Painel administrativo, overlay em tempo real (WebSocket) e integração com TikTok Live para campeonatos e transmissões.',
         role: 'concepção, arquitetura e build completo',
         stack: sharedProductsStack.universe,
-      },
-      {
-        id: 'scaliotrips',
-        name: 'ScalioTrips',
-        tagline: 'Blog de viagem monetizado com PDFs',
-        description:
-          'Blog de viagem 100% em inglês para público gringo, com PDFs de planejamento de viagem por cidade vendidos a $2 cada.',
-        role: 'concepção, arquitetura e build completo',
-        stack: sharedProductsStack.scaliotrips,
-        href: 'https://scalio.blog',
       },
     ],
     productsNote: '// produtos concebidos e construídos de forma independente, do zero ao deploy',
@@ -280,6 +280,16 @@ export const content: Record<Lang, Content> = {
         href: 'https://scalio.solutions',
       },
       {
+        id: 'scaliotrips',
+        name: 'ScalioTrips',
+        tagline: 'Travel blog monetized with PDFs',
+        description:
+          'Travel blog fully in English for a global audience, monetized through $2 city travel-planning PDFs.',
+        role: 'concept, architecture and full build',
+        stack: sharedProductsStack.scaliotrips,
+        href: 'https://scalio.blog',
+      },
+      {
         id: 'intense',
         name: 'Intense',
         tagline: 'CRM/ERP for medical clinics',
@@ -304,16 +314,6 @@ export const content: Record<Lang, Content> = {
           'Admin dashboard, real-time overlay (WebSocket) and TikTok Live integration for championships and broadcasts.',
         role: 'concept, architecture and full build',
         stack: sharedProductsStack.universe,
-      },
-      {
-        id: 'scaliotrips',
-        name: 'ScalioTrips',
-        tagline: 'Travel blog monetized with PDFs',
-        description:
-          'Travel blog fully in English for a global audience, monetized through $2 city travel-planning PDFs.',
-        role: 'concept, architecture and full build',
-        stack: sharedProductsStack.scaliotrips,
-        href: 'https://scalio.blog',
       },
     ],
     productsNote: '// products designed and built independently, from scratch to deploy',
