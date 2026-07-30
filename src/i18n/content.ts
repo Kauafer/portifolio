@@ -82,11 +82,12 @@ const sharedProductsStack: Record<string, string[]> = {
   scaliotrips: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
 };
 
-const contactBase = (labels: Record<string, string>): ContactLink[] => [
+const contactBase = (labels: Record<string, string>, resume: { value: string; href: string }): ContactLink[] => [
   { id: 'email', label: labels.email, value: EMAIL, href: `mailto:${EMAIL}`, command: './contact --email' },
   { id: 'whatsapp', label: 'WhatsApp', value: WHATSAPP_DISPLAY, href: WHATSAPP_HREF, command: './contact --whatsapp' },
   { id: 'linkedin', label: 'LinkedIn', value: 'kauã-fernandes-dev', href: LINKEDIN, command: './contact --linkedin' },
   { id: 'github', label: 'GitHub', value: '@Kauafer', href: GITHUB, command: './contact --github' },
+  { id: 'resume', label: labels.resume, value: resume.value, href: resume.href, command: './contact --resume' },
 ];
 
 export const content: Record<Lang, Content> = {
@@ -95,7 +96,7 @@ export const content: Record<Lang, Content> = {
     hero: {
       available: 'disponível para novas propostas',
       role: 'Full-Stack Developer',
-      headline: 'Construo aplicações completas — do banco de dados ao deploy.',
+      headline: 'Construo aplicações completas, do banco de dados ao deploy.',
       sub: 'Web, mobile e APIs em produção. Do design da arquitetura à entrega, em time ou de forma autônoma.',
       ctaProjects: 'ver produtos',
       ctaContact: 'entrar em contato',
@@ -112,7 +113,7 @@ export const content: Record<Lang, Content> = {
       title: 'sobre',
       paragraphs: [
         'Sou desenvolvedor full-stack e trabalho de ponta a ponta: modelagem de banco, APIs, interface web, aplicativos mobile e deploy em nuvem.',
-        'Atuo no time de desenvolvimento da Fox Grãos, mantendo sistemas em produção, e em paralelo concebo e construo meus próprios produtos SaaS — do zero ao ar.',
+        'Atuo no time de desenvolvimento da Fox Grãos, mantendo sistemas em produção, e em paralelo concebo e construo meus próprios produtos SaaS, do zero ao ar.',
         'Gosto de diagnosticar a causa raiz antes de corrigir o sintoma, alinhar a arquitetura antes de escrever a feature e manter o código simples o suficiente pra durar.',
       ],
       principlesLabel: 'princípios',
@@ -122,19 +123,23 @@ export const content: Record<Lang, Content> = {
       {
         company: 'Fox Grãos',
         role: 'Desenvolvedor Full-Stack',
-        period: 'mar 2026 — atual',
+        period: 'mar 2026, atual',
         location: 'Agronegócio · Brasil',
-        summary: 'Time de desenvolvimento dos sistemas internos, do ERP em produção às novas plataformas de gestão.',
+        summary:
+          'Time de desenvolvimento dos sistemas internos: ERP fiscal e financeiro em produção, CRM de operações e as novas plataformas de gestão.',
         bullets: [
-          'Desenvolvimento full-stack do Fox360 — plataforma de gestão de projetos e equipes (backend NestJS + Prisma + PostgreSQL + Redis; web React 19 + Vite + Tailwind; app mobile React Native / Expo).',
-          'Módulo de IA para diagnóstico e sugestão automática em chamados, integrando a API da Anthropic (Claude).',
+          'Fox360, plataforma de gestão de projetos e equipes: backend NestJS + Prisma + PostgreSQL + Redis, web React 19 + Vite + Tailwind e app mobile React Native (Expo).',
+          'Módulos fiscais e financeiros do ERP: Monitor Fiscal, relatório de PIS/COFINS, emissão de nota fiscal e unificação de Trade, Borderô, Contas a Pagar e Contas a Receber em um fluxo único.',
+          'FoxOS, assistente de IA com tool calling sobre a API da Anthropic (Claude), com autenticação própria para consultar e escrever no CRM.',
+          'BPM de pendências: roteamento por área responsável, papéis de visualização, SLA por prioridade, fluxos de TI e reembolso, e anexos múltiplos.',
+          'Pipeline de logística de frete integrado ao ERP, com busca server-side e agendamento de carga.',
           'Sistema de notificações push (Expo) ponta a ponta e notificações via WhatsApp (WAHA) para fluxos BPM.',
           'Autenticação JWT com login por CPF, guards por papel (RBAC) e DTOs validados.',
           'Módulo de pipeline de logística com busca server-side integrado ao ERP existente.',
           'Redesign visual completo do produto web: design tokens, Gantt, KPI cards e deep linking.',
           'Contribuições no ERP de produção (Node/Express + MongoDB) e no app corporativo (Angular + Ionic + Capacitor).',
         ],
-        stack: ['NestJS', 'React', 'React Native', 'Prisma', 'PostgreSQL', 'Redis', 'Claude AI', 'Angular'],
+        stack: ['NestJS', 'React', 'React Native', 'Prisma', 'PostgreSQL', 'Redis', 'Claude AI', 'MongoDB', 'Angular'],
       },
     ],
     experienceNote: '// experiência profissional em ambiente de produção, trabalhando em equipe',
@@ -185,6 +190,7 @@ export const content: Record<Lang, Content> = {
           'Painel administrativo, overlay em tempo real (WebSocket) e integração com TikTok Live para campeonatos e transmissões.',
         role: 'concepção, arquitetura e build completo',
         stack: sharedProductsStack.universe,
+        href: 'https://www.universepro.com.br',
       },
     ],
     productsNote: '// produtos concebidos e construídos de forma independente, do zero ao deploy',
@@ -199,7 +205,10 @@ export const content: Record<Lang, Content> = {
     ],
     contact: {
       intro: 'Aberto a oportunidades full-stack e projetos. Escolha o canal:',
-      links: contactBase({ email: 'Email' }),
+      links: contactBase(
+        { email: 'Email', resume: 'Currículo' },
+        { value: 'baixar PDF', href: '/Curriculo_Kaua_PT.pdf' },
+      ),
       copy: 'copiar',
       copied: 'copiado!',
     },
@@ -216,7 +225,7 @@ export const content: Record<Lang, Content> = {
         '  goto <sec>  navega (about|experience|products|stack|contact)',
         '  clear       limpa o terminal',
       ],
-      notFound: (cmd) => `comando não encontrado: ${cmd} — digite 'help'`,
+      notFound: (cmd) => `comando não encontrado: ${cmd}, digite 'help'`,
       cleared: '',
     },
   },
@@ -225,7 +234,7 @@ export const content: Record<Lang, Content> = {
     hero: {
       available: 'available for new opportunities',
       role: 'Full-Stack Developer',
-      headline: 'I build complete applications — from database to deploy.',
+      headline: 'I build complete applications, from database to deploy.',
       sub: 'Web, mobile and APIs in production. From architecture to shipping, in a team or fully autonomous.',
       ctaProjects: 'view products',
       ctaContact: 'get in touch',
@@ -242,7 +251,7 @@ export const content: Record<Lang, Content> = {
       title: 'about',
       paragraphs: [
         'I am a full-stack developer working end to end: database modeling, APIs, web interfaces, mobile apps and cloud deployment.',
-        'I work on the Fox Grãos development team maintaining production systems, and in parallel I design and build my own SaaS products — from scratch to live.',
+        'I work on the Fox Grãos development team maintaining production systems, and in parallel I design and build my own SaaS products, from scratch to live.',
         'I like diagnosing the root cause before patching the symptom, aligning architecture before writing the feature, and keeping code simple enough to last.',
       ],
       principlesLabel: 'principles',
@@ -252,19 +261,23 @@ export const content: Record<Lang, Content> = {
       {
         company: 'Fox Grãos',
         role: 'Full-Stack Developer',
-        period: 'Mar 2026 — present',
+        period: 'Mar 2026, present',
         location: 'Agribusiness · Brazil',
-        summary: 'Development team for internal systems, from the production ERP to new management platforms.',
+        summary:
+          'Development team for internal systems: production fiscal and financial ERP, operations CRM and the new management platforms.',
         bullets: [
-          'Full-stack development of Fox360 — a project and team management platform (NestJS + Prisma + PostgreSQL + Redis backend; React 19 + Vite + Tailwind web; React Native / Expo mobile app).',
-          'AI module for automatic diagnosis and suggestions on support tickets, integrating the Anthropic (Claude) API.',
+          'Fox360, a project and team management platform: NestJS + Prisma + PostgreSQL + Redis backend, React 19 + Vite + Tailwind web and React Native (Expo) mobile app.',
+          'Fiscal and financial ERP modules: tax monitor, PIS/COFINS reporting, invoice issuing, and unification of trade, discount notes, accounts payable and accounts receivable into a single flow.',
+          'FoxOS, an AI assistant with tool calling on top of the Anthropic (Claude) API, with its own authentication to query and write into the CRM.',
+          'Ticket BPM: routing by responsible area, viewer roles, SLA by priority, IT and reimbursement flows, and multiple attachments.',
+          'Freight logistics pipeline integrated with the ERP, with server-side search and load scheduling.',
           'End-to-end push-notification system (Expo) and WhatsApp notifications (WAHA) for BPM workflows.',
           'JWT authentication with national-ID login, role-based guards (RBAC) and validated DTOs.',
           'Logistics pipeline module with server-side search integrated with the existing ERP.',
           'Complete visual redesign of the web product: design tokens, Gantt charts, KPI cards and deep linking.',
           'Contributions to the production ERP (Node/Express + MongoDB) and the corporate app (Angular + Ionic + Capacitor).',
         ],
-        stack: ['NestJS', 'React', 'React Native', 'Prisma', 'PostgreSQL', 'Redis', 'Claude AI', 'Angular'],
+        stack: ['NestJS', 'React', 'React Native', 'Prisma', 'PostgreSQL', 'Redis', 'Claude AI', 'MongoDB', 'Angular'],
       },
     ],
     experienceNote: '// professional experience in a production environment, working in a team',
@@ -314,6 +327,7 @@ export const content: Record<Lang, Content> = {
           'Admin dashboard, real-time overlay (WebSocket) and TikTok Live integration for championships and broadcasts.',
         role: 'concept, architecture and full build',
         stack: sharedProductsStack.universe,
+        href: 'https://www.universepro.com.br',
       },
     ],
     productsNote: '// products designed and built independently, from scratch to deploy',
@@ -328,7 +342,10 @@ export const content: Record<Lang, Content> = {
     ],
     contact: {
       intro: 'Open to full-stack opportunities and projects. Pick a channel:',
-      links: contactBase({ email: 'Email' }),
+      links: contactBase(
+        { email: 'Email', resume: 'Resume' },
+        { value: 'download PDF', href: '/Curriculo_Kaua_EN.pdf' },
+      ),
       copy: 'copy',
       copied: 'copied!',
     },
@@ -345,7 +362,7 @@ export const content: Record<Lang, Content> = {
         '  goto <sec>  navigate (about|experience|products|stack|contact)',
         '  clear       clear the terminal',
       ],
-      notFound: (cmd) => `command not found: ${cmd} — type 'help'`,
+      notFound: (cmd) => `command not found: ${cmd}, type 'help'`,
       cleared: '',
     },
   },

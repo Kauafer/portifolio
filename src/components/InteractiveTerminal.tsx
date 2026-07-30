@@ -38,7 +38,7 @@ export function InteractiveTerminal() {
         out.push(...t.terminal.help);
         break;
       case 'whoami':
-        out.push('Kauã Fernandes — ' + t.hero.role, t.hero.headline);
+        out.push('Kauã Fernandes, ' + t.hero.role, t.hero.headline);
         break;
       case 'about':
         out.push(...t.about.paragraphs);
