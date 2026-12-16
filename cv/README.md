@@ -3,7 +3,7 @@
 Fonte única do conteúdo em `cv_data.py`, renderizado para PDF (A4, uma página) via Chromium headless.
 
 ```bash
-python cv/build_cv.py
+uv run --no-project --with playwright python cv/build_cv.py
 ```
 
 Saída em `public/Curriculo_Kaua_PT.pdf` e `public/Curriculo_Kaua_EN.pdf`, servidos pelo portfólio

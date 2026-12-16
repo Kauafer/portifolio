@@ -1,9 +1,9 @@
 """Gera Curriculo_Kaua_PT.pdf e _EN.pdf a partir de cv_data.py.
 
 Uso:
-    python cv/build_cv.py
+    uv run --with playwright python cv/build_cv.py
 
-Requer playwright (pip install playwright && playwright install chromium).
+Usa o Chromium do Playwright se estiver instalado; senao, cai para o Microsoft Edge da maquina.
 Saida em public/, que e servido pelo portfolio e usado como anexo nas candidaturas.
 """
 
@@ -11,7 +11,7 @@ import sys
 from html import escape
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Browser, Error, Playwright, sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cv_data import CONTACT, PRODUCTS, SKILLS, TEXT  # noqa: E402
@@ -20,138 +20,163 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "public"
 
 CSS = """
-@page { size: A4; margin: 11mm 12mm; }
+@page { size: A4; margin: 0; }
+:root { --ink: #111827; --body: #374151; --muted: #6b7280; --line: #e5e7eb;
+        --accent: #1d4ed8; --accent-soft: #eff6ff; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: 'Inter', -apple-system, 'Segoe UI', Arial, sans-serif;
-       font-size: 8.6pt; line-height: 1.42; color: #1e2430; }
-a { color: #1a7f43; text-decoration: none; }
-h1 { font-size: 22pt; font-weight: 700; color: #14532d; letter-spacing: -.5px; }
-.subtitle { font-size: 10pt; font-weight: 600; color: #384252; margin-top: 2px; }
-.contact { margin-top: 7px; font-size: 8pt; color: #384252; }
-.contact b { color: #1e2430; font-weight: 600; }
-.contact span { margin-right: 13px; white-space: nowrap; }
-.rule { height: 2.5px; background: #14532d; margin: 9px 0 0; }
-h2 { font-size: 8.4pt; font-weight: 700; color: #14532d; letter-spacing: 1.1px;
-     text-transform: uppercase; margin: 13px 0 6px; padding-bottom: 3px;
-     border-bottom: 1px solid #d8dee7; }
+body { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-size: 8.8pt; line-height: 1.42;
+       color: var(--body); padding: 9mm 14mm 7mm; }
+a { color: inherit; text-decoration: none; }
+
+header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+         padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+h1 { font-size: 23pt; white-space: nowrap; font-weight: 800; color: var(--ink); letter-spacing: -.8px; line-height: 1.05; }
+.title { margin-top: 4px; font-size: 10.5pt; font-weight: 600; color: var(--accent); }
+.contact { text-align: right; font-size: 7.9pt; line-height: 1.6; color: var(--body); white-space: nowrap; }
+.contact a { color: var(--ink); font-weight: 500; }
+.contact .sep { color: #cbd5e1; margin: 0 5px; }
+
+section { margin-top: 9px; }
+h2 { display: flex; align-items: center; gap: 8px; font-size: 8.2pt; font-weight: 700;
+     color: var(--ink); letter-spacing: 1.4px; text-transform: uppercase; margin-bottom: 6px; }
+h2::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
 .summary { text-align: justify; }
-table.skills { width: 100%; border-collapse: collapse; }
-table.skills td { padding: 2.2px 0; vertical-align: top; }
-table.skills td.label { width: 88px; font-weight: 600; font-size: 8pt; color: #384252; }
-.chip { display: inline-block; font-family: 'JetBrains Mono', Consolas, monospace; font-size: 7.3pt;
-        border: 1px solid #d8dee7; border-radius: 3px; padding: 1px 5px; margin: 0 3px 3px 0;
-        color: #384252; background: #f7f9fb; }
+
+.skills { display: grid; grid-template-columns: 92px 1fr; row-gap: 3px; }
+.skills .label { font-weight: 600; color: var(--ink); font-size: 8.2pt; }
+.skills .items { color: var(--body); }
+.skills .items i { font-style: normal; color: #cbd5e1; margin: 0 4px; }
+
 .job-head { display: flex; justify-content: space-between; align-items: baseline; }
-.job-head .left b { font-size: 10pt; color: #1e2430; }
-.job-head .left span { color: #1a7f43; font-weight: 600; font-size: 9.4pt; }
-.job-head .right { text-align: right; font-size: 7.9pt; color: #5a6473; }
-.job-summary { margin: 4px 0 5px; color: #384252; }
-ul { list-style: none; }
-li { position: relative; padding-left: 11px; margin-bottom: 2.6px; text-align: justify; }
-li:before { content: '▸'; position: absolute; left: 0; color: #1a7f43; font-size: 7.5pt; }
-.note { font-style: italic; color: #5a6473; margin-bottom: 6px; font-size: 8.2pt; }
-.product { margin-bottom: 6px; }
-.product .head b { font-size: 9.4pt; }
-.product .head span { color: #1a7f43; font-weight: 600; }
-.product .head a { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 7.4pt; color: #5a6473; }
-.product .stack { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 7.3pt;
-                  color: #5a6473; margin-top: 1px; }
-.two-col { display: flex; gap: 22px; }
-.two-col ul { flex: 1; }
-.footer { margin-top: 9px; padding-top: 6px; border-top: 1px solid #d8dee7;
-          font-style: italic; font-size: 8pt; color: #5a6473; }
+.job-head .role { font-size: 10pt; font-weight: 700; color: var(--ink); }
+.job-head .role span { color: var(--accent); }
+.job-head .meta { font-size: 8pt; color: var(--muted); text-align: right; }
+.job-summary { margin: 2px 0 4px; color: var(--muted); font-style: italic; }
+
+ul { padding-left: 13px; }
+li { margin-bottom: 2px; text-align: justify; padding-left: 2px; }
+li::marker { color: var(--accent); }
+
+.note { color: var(--muted); font-style: italic; margin-bottom: 6px; }
+.product { padding: 1px 0 1px 9px; border-left: 2.5px solid var(--accent); margin-bottom: 6px; }
+.product .head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.product .name { font-size: 9.4pt; font-weight: 700; color: var(--ink); }
+.product .tag { font-weight: 600; color: var(--accent); }
+.product .url { font-size: 7.6pt; color: var(--muted); margin-left: 4px; }
+.product .stack { font-size: 7.2pt; color: var(--muted); white-space: nowrap;
+                  font-family: 'JetBrains Mono', Consolas, monospace; }
+.product .desc { text-align: justify; }
+
+.edu { display: flex; justify-content: space-between; align-items: baseline; }
+.edu b { color: var(--ink); font-weight: 600; }
+.edu span { color: var(--muted); font-size: 8pt; }
+.langs { margin-top: 3px; }
 """
+
+
+def contact_html(lang: str) -> str:
+    t = TEXT[lang]
+    sep = '<span class="sep">|</span>'
+    line1 = sep.join([
+        f'<a href="mailto:{CONTACT["email"]}">{CONTACT["email"]}</a>',
+        escape(CONTACT["whatsapp"]),
+    ])
+    line2 = sep.join([
+        f'<a href="{CONTACT["portfolio_href"]}">{CONTACT["portfolio"]}</a>',
+        f'<a href="{CONTACT["github_href"]}">{CONTACT["github"]}</a>',
+        f'<a href="{CONTACT["linkedin_href"]}">{escape(CONTACT["linkedin"])}</a>',
+    ])
+    return f"<div>{line1}</div><div>{line2}</div><div>{escape(t['location'])}</div>"
 
 
 def render(lang: str) -> str:
     t = TEXT[lang]
-    idx = t["skill_idx"]
-    labels = t["labels"]
+    s = t["sections"]
 
-    contact_html = (
-        f'<span><b>{labels["email"]}:</b> {CONTACT["email"]}</span>'
-        f'<span><b>{labels["whatsapp"]}:</b> {CONTACT["whatsapp"]}</span>'
-        f'<span><b>{labels["location"]}:</b> {t["location"]}</span>'
-        f'<span><b>{labels["portfolio"]}:</b> '
-        f'<a href="{CONTACT["portfolio_href"]}">{CONTACT["portfolio"]}</a></span>'
-        f'<span><b>{labels["github"]}:</b> '
-        f'<a href="{CONTACT["github_href"]}">{CONTACT["github"]}</a></span>'
-        f'<span><b>{labels["linkedin"]}:</b> '
-        f'<a href="{CONTACT["linkedin_href"]}">{CONTACT["linkedin"]}</a></span>'
-    )
-
-    skills_rows = "".join(
-        f'<tr><td class="label">{escape(group[idx])}</td><td>'
-        + "".join(f'<span class="chip">{escape(item)}</span>' for item in group[2])
-        + "</td></tr>"
+    skills = "".join(
+        f'<div class="label">{escape(group[t["skill_idx"]])}</div>'
+        f'<div class="items">{"<i>·</i>".join(escape(item) for item in group[2])}</div>'
         for group in SKILLS
     )
 
     bullets = "".join(f"<li>{escape(b)}</li>" for b in t["bullets"])
 
-    products_html = ""
+    products = ""
     for p in PRODUCTS:
-        url = (
-            f' &nbsp;<a href="https://{p["url"]}">{p["url"]}</a>' if p.get("url") else ""
-        )
-        products_html += (
-            f'<div class="product"><div class="head"><b>{escape(p["name"])}</b> · '
-            f'<span>{escape(p[t["tagline_key"]])}</span>{url}</div>'
-            f'<div>{escape(p[t["desc_key"]])}</div>'
-            f'<div class="stack">{" · ".join(escape(s) for s in p["stack"])}</div></div>'
+        url = f'<a class="url" href="https://{p["url"]}">{p["url"]}</a>' if p.get("url") else ""
+        products += (
+            f'<div class="product"><div class="head"><div><span class="name">{escape(p["name"])}</span> · '
+            f'<span class="tag">{escape(p[t["tagline_key"]])}</span>{url}</div>'
+            f'<div class="stack">{" · ".join(escape(x) for x in p["stack"])}</div></div>'
+            f'<div class="desc">{escape(p[t["desc_key"]])}</div></div>'
         )
 
-    half = (len(t["how"]) + 1) // 2
-    col1 = "".join(f"<li>{escape(x)}</li>" for x in t["how"][:half])
-    col2 = "".join(f"<li>{escape(x)}</li>" for x in t["how"][half:])
+    education = "".join(
+        f'<div class="edu"><b>{escape(course)}</b><span>{escape(status)}</span></div>'
+        for course, status in t["education"]
+    )
 
     return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
-  <h1>Kauã Fernandes Ferreira</h1>
-  <div class="subtitle">{escape(t["title"])}</div>
-  <div class="contact">{contact_html}</div>
-  <div class="rule"></div>
+<header>
+  <div><h1>Kauã Fernandes Ferreira</h1><div class="title">{escape(t["title"])}</div></div>
+  <div class="contact">{contact_html(lang)}</div>
+</header>
 
-  <h2>{escape(t["sections"]["summary"])}</h2>
-  <div class="summary">{escape(t["summary"])}</div>
+<section><h2>{escape(s["summary"])}</h2><p class="summary">{escape(t["summary"])}</p></section>
 
-  <h2>{escape(t["sections"]["skills"])}</h2>
-  <table class="skills">{skills_rows}</table>
+<section><h2>{escape(s["skills"])}</h2><div class="skills">{skills}</div></section>
 
-  <h2>{escape(t["sections"]["experience"])}</h2>
+<section><h2>{escape(s["experience"])}</h2>
   <div class="job-head">
-    <div class="left"><b>{escape(t["company"])}</b> · <span>{escape(t["role"])}</span></div>
-    <div class="right">{escape(t["period"])}<br>{escape(t["industry"])}</div>
+    <div class="role">{escape(t["company"])} · <span>{escape(t["role"])}</span></div>
+    <div class="meta">{escape(t["period"])} · {escape(t["place"])}</div>
   </div>
   <div class="job-summary">{escape(t["job_summary"])}</div>
   <ul>{bullets}</ul>
+</section>
 
-  <h2>{escape(t["sections"]["products"])}</h2>
+<section><h2>{escape(s["products"])}</h2>
   <div class="note">{escape(t["products_note"])}</div>
-  {products_html}
+  {products}
+</section>
 
-  <h2>{escape(t["sections"]["how"])}</h2>
-  <div class="two-col"><ul>{col1}</ul><ul>{col2}</ul></div>
-
-  <div class="footer">{escape(t["education"])} &nbsp;|&nbsp; {escape(t["languages"])}</div>
+<section><h2>{escape(s["education"])}</h2>{education}<div class="langs">{escape(t["languages"])}</div></section>
 </body></html>"""
+
+
+# set_content resolve antes das webfonts; sem isso o PDF sai as vezes com a fonte de fallback
+FONTS_LOADED_JS = """async () => {
+  const specs = ['400 10px Inter', '600 10px Inter', '700 10px Inter', '800 10px Inter',
+                 '400 10px "JetBrains Mono"'];
+  await Promise.all(specs.map((s) => document.fonts.load(s)));
+  await document.fonts.ready;
+  return specs.every((s) => document.fonts.check(s));
+}"""
+
+
+def launch_browser(playwright: Playwright) -> Browser:
+    try:
+        return playwright.chromium.launch()
+    except Error:
+        return playwright.chromium.launch(channel="msedge")
 
 
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch()
+        browser = launch_browser(playwright)
         for lang, filename in (("pt", "Curriculo_Kaua_PT.pdf"), ("en", "Curriculo_Kaua_EN.pdf")):
-            html_path = OUT_DIR / f".cv_{lang}.html"
-            html_path.write_text(render(lang), encoding="utf-8")
             page = browser.new_page()
-            page.goto(html_path.as_uri())
-            page.wait_for_timeout(2500)
+            page.set_content(render(lang), wait_until="networkidle")
+            loaded = page.evaluate(FONTS_LOADED_JS)
+            if not loaded:
+                raise RuntimeError("Fonte Inter nao carregou (sem internet?). PDF nao gerado.")
             out = OUT_DIR / filename
-            page.pdf(path=str(out), format="A4", print_background=True)
+            page.pdf(path=str(out), format="A4", print_background=True, prefer_css_page_size=True)
             page.close()
-            html_path.unlink()
             print(f"{filename}: {out.stat().st_size // 1024} KB")
         browser.close()
 

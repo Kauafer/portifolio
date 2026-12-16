@@ -75,6 +75,7 @@ const GITHUB = 'https://github.com/Kauafer';
 const LINKEDIN = 'https://www.linkedin.com/in/kau%C3%A3-fernandes-dev';
 
 const sharedProductsStack: Record<string, string[]> = {
+  rankds: ['React 19', 'FastAPI', 'PostgreSQL', 'C#', 'Linux', 'Railway'],
   scalio: ['React', 'FastAPI', 'Python', 'Supabase', 'PostgreSQL', 'Railway'],
   intense: ['ASP.NET Core', 'C#', 'EF Core', 'React', 'PostgreSQL', 'Railway'],
   thebehindlab: ['Next.js', 'Hono', 'Prisma', 'Claude AI', 'Stripe'],
@@ -128,22 +129,31 @@ export const content: Record<Lang, Content> = {
         summary:
           'Time de desenvolvimento dos sistemas internos: ERP fiscal e financeiro em produção, CRM de operações e as novas plataformas de gestão.',
         bullets: [
-          'Fox360, plataforma de gestão de projetos e equipes: backend NestJS + Prisma + PostgreSQL + Redis, web React 19 + Vite + Tailwind e app mobile React Native (Expo).',
-          'Módulos fiscais e financeiros do ERP: Monitor Fiscal, relatório de PIS/COFINS, emissão de nota fiscal e unificação de Trade, Borderô, Contas a Pagar e Contas a Receber em um fluxo único.',
+          'Fox360 (NestJS + Prisma + PostgreSQL + Redis): app mobile em React Native (Expo) com autenticação, pendências, anexos e push notifications, e web com Gantt, organograma, central de notificações e tema próprio.',
+          'Gerador do SPED EFD ICMS/IPI para duas empresas do grupo, com apuração de ICMS (E116), inventário (H005) e conciliação automática SPED × ERP.',
+          'Monitor Fiscal reconstruído: auditoria diária de notas, eventos de NF-e via Tronbox, apuração de Funrural, cupons NFC-e/SAT, relatórios de PIS/COFINS e correção de CFOP/CST refletida no SPED.',
+          'Módulo contábil do ERP: balancete com drill-down, reclassificação em lote, lançamentos automáticos e conciliação nota fiscal × pagamento.',
+          'IA (Claude) na auditoria jurídica de contratos, com verificação de IBS/CBS da reforma tributária, e diagnóstico de chamados por IA com leitura de prints.',
+          'Calculadora de frete com piso mínimo ANTT e pedágio pela API da NDD Cargo, e fluxo de análise de crédito de cliente com bloqueio de contrato.',
+          'Motor de fluxos de aprovação (frete acima do orçamento, NF-e complementar com escalonamento, reembolso, chamados de TI com fila de deploy) com notificações push (Expo) e WhatsApp.',
           'FoxOS, assistente de IA com tool calling sobre a API da Anthropic (Claude), com autenticação própria para consultar e escrever no CRM.',
-          'BPM de pendências: roteamento por área responsável, papéis de visualização, SLA por prioridade, fluxos de TI e reembolso, e anexos múltiplos.',
-          'Pipeline de logística de frete integrado ao ERP, com busca server-side e agendamento de carga.',
-          'Sistema de notificações push (Expo) ponta a ponta e notificações via WhatsApp (WAHA) para fluxos BPM.',
-          'Autenticação JWT com login por CPF, guards por papel (RBAC) e DTOs validados.',
-          'Módulo de pipeline de logística com busca server-side integrado ao ERP existente.',
-          'Redesign visual completo do produto web: design tokens, Gantt, KPI cards e deep linking.',
-          'Contribuições no ERP de produção (Node/Express + MongoDB) e no app corporativo (Angular + Ionic + Capacitor).',
+          'Manutenção do ERP legado (Node/Express + MongoDB) e do app corporativo (Angular + Ionic + Capacitor).',
         ],
         stack: ['NestJS', 'React', 'React Native', 'Prisma', 'PostgreSQL', 'Redis', 'Claude AI', 'MongoDB', 'Angular'],
       },
     ],
     experienceNote: '// experiência profissional em ambiente de produção, trabalhando em equipe',
     products: [
+      {
+        id: 'rankds',
+        name: 'Rankds',
+        tagline: 'Servidores e campeonatos de CS2',
+        description:
+          'Servidores de CS2 (retake, mix 5v5, duels, KZ) em VPS Linux própria, com plugin em C# que envia as estatísticas das partidas para a API. Login Steam, ranking e liga mensal, campeonatos com veto de mapas que configura o servidor da partida sozinho, VIP pago (Mercado Pago) com inventário de skins e prévia 3D, indicação de amigos e bot do Discord.',
+        role: 'concepção, arquitetura e build completo',
+        stack: sharedProductsStack.rankds,
+        href: 'https://rankds.com.br',
+      },
       {
         id: 'scalio',
         name: 'Scalio',
@@ -266,22 +276,31 @@ export const content: Record<Lang, Content> = {
         summary:
           'Development team for internal systems: production fiscal and financial ERP, operations CRM and the new management platforms.',
         bullets: [
-          'Fox360, a project and team management platform: NestJS + Prisma + PostgreSQL + Redis backend, React 19 + Vite + Tailwind web and React Native (Expo) mobile app.',
-          'Fiscal and financial ERP modules: tax monitor, PIS/COFINS reporting, invoice issuing, and unification of trade, discount notes, accounts payable and accounts receivable into a single flow.',
+          'Fox360 (NestJS + Prisma + PostgreSQL + Redis): React Native (Expo) mobile app with auth, pending items, attachments and push notifications, plus the web app with Gantt, org chart, notification center and custom theme.',
+          'Brazilian tax filing generator (SPED EFD ICMS/IPI) for two group companies, with ICMS assessment, inventory records and automatic SPED × ERP reconciliation.',
+          'Rebuilt Tax Monitor: daily invoice audit, e-invoice events via Tronbox, rural tax (Funrural) assessment, retail receipts (NFC-e/SAT), PIS/COFINS reports and tax-code corrections carried into the filings.',
+          'ERP accounting module: trial balance with drill-down, bulk reclassification, automatic journal entries and invoice × payment reconciliation.',
+          "AI (Claude) for legal contract auditing, including checks for Brazil's new IBS/CBS taxes, and AI ticket diagnosis with screenshot vision.",
+          'Freight calculator with the ANTT legal minimum rate and tolls from the NDD Cargo API, plus a customer credit analysis flow that blocks contracts.',
+          'Approval workflow engine (over-budget freight, auto-generated complementary invoices with escalation, reimbursements, IT tickets with a deploy queue) with push (Expo) and WhatsApp notifications.',
           'FoxOS, an AI assistant with tool calling on top of the Anthropic (Claude) API, with its own authentication to query and write into the CRM.',
-          'Ticket BPM: routing by responsible area, viewer roles, SLA by priority, IT and reimbursement flows, and multiple attachments.',
-          'Freight logistics pipeline integrated with the ERP, with server-side search and load scheduling.',
-          'End-to-end push-notification system (Expo) and WhatsApp notifications (WAHA) for BPM workflows.',
-          'JWT authentication with national-ID login, role-based guards (RBAC) and validated DTOs.',
-          'Logistics pipeline module with server-side search integrated with the existing ERP.',
-          'Complete visual redesign of the web product: design tokens, Gantt charts, KPI cards and deep linking.',
-          'Contributions to the production ERP (Node/Express + MongoDB) and the corporate app (Angular + Ionic + Capacitor).',
+          'Maintenance of the legacy ERP (Node/Express + MongoDB) and the corporate app (Angular + Ionic + Capacitor).',
         ],
         stack: ['NestJS', 'React', 'React Native', 'Prisma', 'PostgreSQL', 'Redis', 'Claude AI', 'MongoDB', 'Angular'],
       },
     ],
     experienceNote: '// professional experience in a production environment, working in a team',
     products: [
+      {
+        id: 'rankds',
+        name: 'Rankds',
+        tagline: 'CS2 community servers and tournaments',
+        description:
+          'CS2 servers (retake, 5v5 mix, duels, KZ) on my own Linux VPS with a C# plugin that streams match stats to the API. Steam login, player ranking and monthly league, tournaments with map veto that configures the match server automatically, VIP subscription (Mercado Pago) with skin inventory and 3D preview, referrals and a Discord bot.',
+        role: 'concept, architecture and full build',
+        stack: sharedProductsStack.rankds,
+        href: 'https://rankds.com.br',
+      },
       {
         id: 'scalio',
         name: 'Scalio',
