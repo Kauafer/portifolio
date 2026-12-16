@@ -99,14 +99,14 @@ TEXT = {
         },
         "summary": (
             "Full-stack developer who owns features end to end: database modeling, API design, web and mobile "
-            "interfaces and cloud deployment. At Fox I build fiscal, accounting and workflow systems that run the "
+            "interfaces and cloud deployment. At Fox I built fiscal, accounting and workflow systems that run the "
             "company's daily operations in production. On my own, I designed and shipped five SaaS products from "
             "scratch, including payments, AI integrations, auth and infrastructure. Strict TypeScript, typed Python, "
             "root-cause debugging and small, reviewable PRs."
         ),
         "company": "Fox Grãos",
         "role": "Full-Stack Developer",
-        "period": "Mar 2026 – present",
+        "period": "Mar 2026 – Dec 2026",
         "place": "Agribusiness · Goiás, Brazil",
         "job_summary": "220 merged PRs across 4 production repositories: the group's ERP (fiscal, accounting, finance), operations CRM, Fox360 and the farmer app.",
         "products_note": "From zero to production, independently: frontend, backend, database, payments and infrastructure.",
@@ -128,14 +128,14 @@ TEXT = {
         },
         "summary": (
             "Desenvolvedor full-stack que assume features de ponta a ponta: modelagem de banco, design de APIs, "
-            "interfaces web e mobile e deploy em nuvem. Na Fox, construo sistemas fiscais, contábeis e de fluxo de "
+            "interfaces web e mobile e deploy em nuvem. Na Fox, construí sistemas fiscais, contábeis e de fluxo de "
             "aprovação que rodam a operação diária da empresa em produção. De forma independente, concebi e publiquei "
             "cinco produtos SaaS do zero, com pagamentos, integrações de IA, autenticação e infraestrutura. "
             "TypeScript estrito, Python tipado, diagnóstico de causa raiz e PRs pequenos."
         ),
         "company": "Fox Grãos",
         "role": "Desenvolvedor Full-Stack",
-        "period": "mar 2026 – atual",
+        "period": "mar 2026 – dez 2026",
         "place": "Agronegócio · Goiás",
         "job_summary": "220 PRs mergeados em 4 repositórios de produção: ERP do grupo (fiscal, contábil e financeiro), CRM de operações, Fox360 e app do produtor.",
         "products_note": "Do zero ao deploy, de forma independente: frontend, backend, banco de dados, pagamentos e infraestrutura.",

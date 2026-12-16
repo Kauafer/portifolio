@@ -114,7 +114,7 @@ export const content: Record<Lang, Content> = {
       title: 'sobre',
       paragraphs: [
         'Sou desenvolvedor full-stack e trabalho de ponta a ponta: modelagem de banco, APIs, interface web, aplicativos mobile e deploy em nuvem.',
-        'Atuo no time de desenvolvimento da Fox Grãos, mantendo sistemas em produção, e em paralelo concebo e construo meus próprios produtos SaaS, do zero ao ar.',
+        'Trabalhei no time de desenvolvimento da Fox Grãos, mantendo sistemas em produção, e em paralelo concebo e construo meus próprios produtos SaaS, do zero ao ar.',
         'Gosto de diagnosticar a causa raiz antes de corrigir o sintoma, alinhar a arquitetura antes de escrever a feature e manter o código simples o suficiente pra durar.',
       ],
       principlesLabel: 'princípios',
@@ -124,7 +124,7 @@ export const content: Record<Lang, Content> = {
       {
         company: 'Fox Grãos',
         role: 'Desenvolvedor Full-Stack',
-        period: 'mar 2026, atual',
+        period: 'mar 2026 – dez 2026',
         location: 'Agronegócio · Brasil',
         summary:
           'Time de desenvolvimento dos sistemas internos: ERP fiscal e financeiro em produção, CRM de operações e as novas plataformas de gestão.',
@@ -261,7 +261,7 @@ export const content: Record<Lang, Content> = {
       title: 'about',
       paragraphs: [
         'I am a full-stack developer working end to end: database modeling, APIs, web interfaces, mobile apps and cloud deployment.',
-        'I work on the Fox Grãos development team maintaining production systems, and in parallel I design and build my own SaaS products, from scratch to live.',
+        'I worked on the Fox Grãos development team maintaining production systems, and in parallel I design and build my own SaaS products, from scratch to live.',
         'I like diagnosing the root cause before patching the symptom, aligning architecture before writing the feature, and keeping code simple enough to last.',
       ],
       principlesLabel: 'principles',
@@ -271,7 +271,7 @@ export const content: Record<Lang, Content> = {
       {
         company: 'Fox Grãos',
         role: 'Full-Stack Developer',
-        period: 'Mar 2026, present',
+        period: 'Mar 2026 – Dec 2026',
         location: 'Agribusiness · Brazil',
         summary:
           'Development team for internal systems: production fiscal and financial ERP, operations CRM and the new management platforms.',
