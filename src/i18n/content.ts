@@ -78,7 +78,6 @@ const sharedProductsStack: Record<string, string[]> = {
   rankds: ['React 19', 'FastAPI', 'PostgreSQL', 'C#', 'Linux', 'Railway'],
   scalio: ['React', 'FastAPI', 'Python', 'Supabase', 'PostgreSQL', 'Railway'],
   intense: ['ASP.NET Core', 'C#', 'EF Core', 'React', 'PostgreSQL', 'Railway'],
-  thebehindlab: ['Next.js', 'Hono', 'Prisma', 'Claude AI', 'Stripe'],
   universe: ['Next.js', 'FastAPI', 'PostgreSQL', 'Socket.io', 'TikTok Live'],
   scaliotrips: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
 };
@@ -149,7 +148,7 @@ export const content: Record<Lang, Content> = {
         name: 'Rankds',
         tagline: 'Servidores e campeonatos de CS2',
         description:
-          'Servidores de CS2 (retake, mix 5v5, duels, KZ) em VPS Linux própria, com plugin em C# que envia as estatísticas das partidas para a API. Login Steam, ranking e liga mensal, campeonatos com veto de mapas que configura o servidor da partida sozinho, VIP pago (Mercado Pago) com inventário de skins e prévia 3D, indicação de amigos e bot do Discord.',
+          'Produto no ar com 191 jogadores cadastrados e 30 times no primeiro mês. Servidores de CS2 (mix 5v5, retake, duels) em VPS Linux própria, com plugin em C# open source que envia estatísticas e round a round para a API. Login Steam, ranking Elo e liga mensal, campeonatos de 16 times com veto de mapas que configura o servidor sozinho, assinaturas VIP e de organizadoras, clipes automáticos dos melhores lances e bot do Discord.',
         role: 'concepção, arquitetura e build completo',
         stack: sharedProductsStack.rankds,
         href: 'https://rankds.com.br',
@@ -182,15 +181,6 @@ export const content: Record<Lang, Content> = {
           'Sistema de gestão clínica com agenda de pacientes, faturamento e analytics. Backend em C# / .NET com Entity Framework Core.',
         role: 'concepção, arquitetura e build completo',
         stack: sharedProductsStack.intense,
-      },
-      {
-        id: 'thebehindlab',
-        name: 'TheBehindLab',
-        tagline: 'SaaS de ferramentas de IA',
-        description:
-          'Editor visual de fluxos (node graph), monitoramento por IA com Claude e pagamentos via Stripe.',
-        role: 'concepção, arquitetura e build completo',
-        stack: sharedProductsStack.thebehindlab,
       },
       {
         id: 'universe',
@@ -296,7 +286,7 @@ export const content: Record<Lang, Content> = {
         name: 'Rankds',
         tagline: 'CS2 community servers and tournaments',
         description:
-          'CS2 servers (retake, 5v5 mix, duels, KZ) on my own Linux VPS with a C# plugin that streams match stats to the API. Steam login, player ranking and monthly league, tournaments with map veto that configures the match server automatically, VIP subscription (Mercado Pago) with skin inventory and 3D preview, referrals and a Discord bot.',
+          'Live product with 191 registered players and 30 teams in its first month. CS2 game servers (5v5 mix, retake, duels) on my own Linux VPS with an open-source C# plugin that streams match stats and round data to the API. Steam login, Elo ranking and monthly league, 16-team tournaments with a map veto that configures the match server automatically, VIP and organizer subscriptions, auto-generated highlight clips and a Discord bot.',
         role: 'concept, architecture and full build',
         stack: sharedProductsStack.rankds,
         href: 'https://rankds.com.br',
@@ -329,14 +319,6 @@ export const content: Record<Lang, Content> = {
           'Clinical management system with patient scheduling, billing and analytics. C# / .NET backend with Entity Framework Core.',
         role: 'concept, architecture and full build',
         stack: sharedProductsStack.intense,
-      },
-      {
-        id: 'thebehindlab',
-        name: 'TheBehindLab',
-        tagline: 'AI tooling SaaS',
-        description: 'Visual node-graph flow editor, AI-based monitoring with Claude and Stripe payments.',
-        role: 'concept, architecture and full build',
-        stack: sharedProductsStack.thebehindlab,
       },
       {
         id: 'universe',

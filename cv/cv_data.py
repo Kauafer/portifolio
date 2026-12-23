@@ -28,27 +28,25 @@ FOX_BULLETS_PT = [
     "Reconstruí o Monitor Fiscal: auditoria diária de notas, eventos de NF-e via Tronbox, apuração de Funrural, cupons NFC-e/SAT, relatórios de PIS/COFINS e correção de CFOP/CST refletida no SPED.",
     "Criei o módulo contábil do ERP: balancete com drill-down, reclassificação em lote, lançamentos automáticos e conciliação nota fiscal × pagamento.",
     "Integrei IA (Claude) à auditoria jurídica de contratos, com verificação de IBS/CBS da reforma tributária, e criei o diagnóstico de chamados por IA com leitura de prints.",
-    "Fiz a calculadora de frete com piso mínimo ANTT e pedágio pela API da NDD Cargo, e o fluxo de análise de crédito de cliente com bloqueio de contrato.",
-    "Implementei o motor de fluxos de aprovação (frete acima do orçamento, NF-e complementar com escalonamento, reembolso, chamados de TI com fila de deploy) com notificações push e WhatsApp.",
+    "Implementei o motor de fluxos de aprovação (frete acima do orçamento, NF-e complementar com escalonamento, reembolso, chamados de TI com fila de deploy) com push e WhatsApp, além da calculadora de frete com piso ANTT e da análise de crédito de cliente.",
 ]
 
 FOX_BULLETS_EN = [
-    "On Fox360 (NestJS + Prisma + PostgreSQL + Redis), built the React Native (Expo) mobile app with auth, pending items, attachments and push notifications, plus the web app with Gantt, org chart, notification center and custom theme.",
-    "Built the Brazilian tax filing generator (SPED EFD ICMS/IPI) for two group companies, with ICMS assessment, inventory records and automatic SPED × ERP reconciliation.",
-    "Rebuilt the Tax Monitor: daily invoice audit, e-invoice events via Tronbox, rural tax (Funrural) assessment, retail receipts (NFC-e/SAT), PIS/COFINS reports and tax-code corrections carried into the filings.",
-    "Created the ERP accounting module: trial balance with drill-down, bulk reclassification, automatic journal entries and invoice × payment reconciliation.",
-    "Integrated AI (Claude) into legal contract auditing, including checks for Brazil's new IBS/CBS taxes, and built AI ticket diagnosis with screenshot vision.",
-    "Built the freight calculator with the ANTT legal minimum rate and tolls from the NDD Cargo API, plus the customer credit analysis flow that blocks contracts.",
-    "Implemented the approval workflow engine (over-budget freight, auto-generated complementary invoices with escalation, reimbursements, IT tickets with a deploy queue) with push and WhatsApp notifications.",
+    "Built the Fox360 mobile app (React Native / Expo) and web app on NestJS, Prisma, PostgreSQL and Redis: auth, task inbox, attachments, push notifications, Gantt chart and org chart.",
+    "Built the tax compliance engine that generates the monthly government tax filings for two group companies and reconciles them against the ERP automatically, replacing a manual process.",
+    "Rebuilt the tax monitoring system: daily audit of every issued and received invoice, government e-invoice events and automated tax-code corrections that flow straight into the filings.",
+    "Created the ERP accounting module: trial balance with drill-down, bulk reclassification, automatic journal entries and invoice-to-payment reconciliation.",
+    "Shipped AI features with the Claude API: contract auditing for Brazil's 2026 tax reform, support-ticket triage that reads screenshots, and an internal assistant with tool calling over the CRM API.",
+    "Designed the approval workflow engine (over-budget freight, invoice escalation, reimbursements, IT tickets with a deploy queue) with push and WhatsApp notifications, plus freight pricing and customer credit checks.",
 ]
 
 PRODUCTS = [
     {
         "name": "Rankds",
-        "tagline_en": "CS2 community servers and tournaments",
-        "tagline_pt": "Servidores e campeonatos de CS2",
-        "desc_en": "CS2 servers (retake, 5v5 mix, duels, KZ) on my own Linux VPS with a C# plugin that streams match stats to the API. Steam login, player ranking and monthly league, tournaments with map veto that configures the match server automatically, VIP subscription (Mercado Pago) with skin inventory and 3D preview, referrals, Discord bot and SEO.",
-        "desc_pt": "Servidores de CS2 (retake, mix 5v5, duels, KZ) em VPS Linux própria, com plugin em C# que envia as estatísticas das partidas para a API. Login Steam, ranking e liga mensal, campeonatos com veto de mapas que configura o servidor da partida sozinho, VIP pago (Mercado Pago) com inventário de skins e prévia 3D, indicação de amigos, bot do Discord e SEO.",
+        "tagline_en": "CS2 gaming platform",
+        "tagline_pt": "Plataforma de CS2",
+        "desc_en": "Live product with 191 registered players and 30 teams in its first month. Runs CS2 game servers (5v5 mix, retake, duels) on my own Linux VPS with a custom C# plugin that streams match stats and round data to a FastAPI backend. Steam login, Elo ranking and monthly league, 16-team tournaments with a map veto that configures the match server automatically, VIP and organizer subscriptions, auto-generated highlight clips (Allstar API), Discord bot and SEO.",
+        "desc_pt": "Produto no ar com 191 jogadores cadastrados e 30 times no primeiro mês. Servidores de CS2 (mix 5v5, retake, duels) em VPS Linux própria, com plugin em C# que envia estatísticas e round a round para a API em FastAPI. Login Steam, ranking Elo e liga mensal, campeonatos de 16 times com veto de mapas que configura o servidor sozinho, assinaturas VIP e de organizadoras, clipes automáticos dos melhores lances (API do Allstar), bot do Discord e SEO.",
         "stack": ["React 19", "FastAPI", "PostgreSQL", "C#", "Linux", "Railway"],
         "url": "rankds.com.br",
     },
@@ -71,15 +69,6 @@ PRODUCTS = [
         "url": None,
     },
     {
-        "name": "TheBehindLab",
-        "tagline_en": "AI tooling SaaS",
-        "tagline_pt": "SaaS de ferramentas de IA",
-        "desc_en": "Visual node-graph flow editor, AI-driven monitoring with Claude and Stripe subscriptions.",
-        "desc_pt": "Editor visual de fluxos (node graph), monitoramento com IA (Claude) e assinaturas via Stripe.",
-        "stack": ["Next.js", "Hono", "Prisma", "Claude API", "Stripe"],
-        "url": None,
-    },
-    {
         "name": "Universe",
         "tagline_en": "Esports and streaming platform",
         "tagline_pt": "Plataforma de esports e streaming",
@@ -92,28 +81,29 @@ PRODUCTS = [
 
 TEXT = {
     "en": {
-        "title": "Full-Stack Developer · Mid-Level",
+        "title": "Full-Stack Developer · React · TypeScript · Python",
         "sections": {
             "summary": "Summary", "skills": "Skills", "experience": "Experience",
             "products": "Products I built", "education": "Education & Languages",
         },
         "summary": (
-            "Full-stack developer who owns features end to end: database modeling, API design, web and mobile "
-            "interfaces and cloud deployment. At Fox I built fiscal, accounting and workflow systems that run the "
-            "company's daily operations in production. On my own, I designed and shipped five SaaS products from "
-            "scratch, including payments, AI integrations, auth and infrastructure. Strict TypeScript, typed Python, "
-            "root-cause debugging and small, reviewable PRs."
+            "Full-stack developer who takes features from idea to production: database modeling, API design, web and "
+            "mobile interfaces, deployment and monitoring. At Fox Grãos I merged 220 pull requests into 4 production "
+            "systems that run the company's tax, accounting and operations. On my own I built and run Rankds, a live "
+            "gaming platform with real users, game servers and payments, plus three other SaaS products. I work "
+            "async-first with strict TypeScript, typed Python, small reviewable PRs and AI tools like Claude Code."
         ),
         "company": "Fox Grãos",
         "role": "Full-Stack Developer",
         "period": "Mar 2026 – Dec 2026",
         "place": "Agribusiness · Goiás, Brazil",
-        "job_summary": "220 merged PRs across 4 production repositories: the group's ERP (fiscal, accounting, finance), operations CRM, Fox360 and the farmer app.",
-        "products_note": "From zero to production, independently: frontend, backend, database, payments and infrastructure.",
+        "job_summary": "220 merged PRs across 4 production systems used daily by the company: ERP (tax, accounting, finance), operations CRM, Fox360 work management and the farmer app.",
+        "products_note": "Built and operated solo, from zero to production: frontend, backend, database, payments and infrastructure.",
+        "other_jobs": [("Resultek", "IT Support Specialist", "2025 – 2026")],
         "education": [
             ("B.Sc. in Computer Science · PUC Goiás", "In progress"),
         ],
-        "languages": "Portuguese (native) · English (intermediate: reads and writes technical English comfortably)",
+        "languages": "Portuguese (native) · English (professional: everyday conversation, technical reading and writing)",
         "bullets": FOX_BULLETS_EN,
         "skill_idx": 0,
         "location": CONTACT["location_en"],
@@ -121,7 +111,7 @@ TEXT = {
         "desc_key": "desc_en",
     },
     "pt": {
-        "title": "Desenvolvedor Full-Stack · Pleno",
+        "title": "Desenvolvedor Full-Stack · React · Python",
         "sections": {
             "summary": "Resumo", "skills": "Competências", "experience": "Experiência",
             "products": "Produtos que construí", "education": "Formação e Idiomas",
@@ -129,8 +119,9 @@ TEXT = {
         "summary": (
             "Desenvolvedor full-stack que assume features de ponta a ponta: modelagem de banco, design de APIs, "
             "interfaces web e mobile e deploy em nuvem. Na Fox, construí sistemas fiscais, contábeis e de fluxo de "
-            "aprovação que rodam a operação diária da empresa em produção. De forma independente, concebi e publiquei "
-            "cinco produtos SaaS do zero, com pagamentos, integrações de IA, autenticação e infraestrutura. "
+            "aprovação que rodam a operação diária da empresa em produção, com 220 PRs mergeados. De forma independente, "
+            "construí e opero a Rankds, plataforma de games no ar com usuários reais, servidores e pagamentos, além de "
+            "outros três SaaS. "
             "TypeScript estrito, Python tipado, diagnóstico de causa raiz e PRs pequenos."
         ),
         "company": "Fox Grãos",
@@ -139,10 +130,11 @@ TEXT = {
         "place": "Agronegócio · Goiás",
         "job_summary": "220 PRs mergeados em 4 repositórios de produção: ERP do grupo (fiscal, contábil e financeiro), CRM de operações, Fox360 e app do produtor.",
         "products_note": "Do zero ao deploy, de forma independente: frontend, backend, banco de dados, pagamentos e infraestrutura.",
+        "other_jobs": [("Resultek", "Especialista em Suporte de TI", "2025 – 2026")],
         "education": [
             ("Bacharelado em Ciência da Computação · PUC Goiás", "Em andamento"),
         ],
-        "languages": "Português (nativo) · Inglês (intermediário: leitura e escrita técnica no dia a dia)",
+        "languages": "Português (nativo) · Inglês (profissional: conversação, leitura e escrita técnica)",
         "bullets": FOX_BULLETS_PT,
         "skill_idx": 1,
         "location": CONTACT["location_pt"],

@@ -52,6 +52,8 @@ h2::after { content: ''; flex: 1; height: 1px; background: var(--line); }
 .job-head .role { font-size: 10pt; font-weight: 700; color: var(--ink); }
 .job-head .role span { color: var(--accent); }
 .job-head .meta { font-size: 8pt; color: var(--muted); text-align: right; }
+.job-head.other { margin-top: 6px; }
+.job-head.other .role { font-size: 9pt; }
 .job-summary { margin: 2px 0 4px; color: var(--muted); font-style: italic; }
 
 ul { padding-left: 13px; }
@@ -112,6 +114,12 @@ def render(lang: str) -> str:
             f'<div class="desc">{escape(p[t["desc_key"]])}</div></div>'
         )
 
+    other_jobs = "".join(
+        f'<div class="job-head other"><div class="role">{escape(company)} · <span>{escape(role)}</span></div>'
+        f'<div class="meta">{escape(period)}</div></div>'
+        for company, role, period in t.get("other_jobs", [])
+    )
+
     education = "".join(
         f'<div class="edu"><b>{escape(course)}</b><span>{escape(status)}</span></div>'
         for course, status in t["education"]
@@ -136,6 +144,7 @@ def render(lang: str) -> str:
   </div>
   <div class="job-summary">{escape(t["job_summary"])}</div>
   <ul>{bullets}</ul>
+  {other_jobs}
 </section>
 
 <section><h2>{escape(s["products"])}</h2>
