@@ -84,7 +84,7 @@ TEXT = {
         "title": "Full-Stack Developer · React · TypeScript · Python",
         "sections": {
             "summary": "Summary", "skills": "Skills", "experience": "Experience",
-            "products": "Products I built", "education": "Education & Languages",
+            "products": "Projects", "education": "Education", "languages": "Languages",
         },
         "summary": (
             "Full-stack developer who takes features from idea to production: database modeling, API design, web and "
@@ -114,7 +114,7 @@ TEXT = {
         "title": "Desenvolvedor Full-Stack · React · Python",
         "sections": {
             "summary": "Resumo", "skills": "Competências", "experience": "Experiência",
-            "products": "Produtos que construí", "education": "Formação e Idiomas",
+            "products": "Projetos", "education": "Formação", "languages": "Idiomas",
         },
         "summary": (
             "Desenvolvedor full-stack que assume features de ponta a ponta: modelagem de banco, design de APIs, "

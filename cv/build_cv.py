@@ -152,7 +152,9 @@ def render(lang: str) -> str:
   {products}
 </section>
 
-<section><h2>{escape(s["education"])}</h2>{education}<div class="langs">{escape(t["languages"])}</div></section>
+<section><h2>{escape(s["education"])}</h2>{education}</section>
+
+<section><h2>{escape(s["languages"])}</h2><div>{escape(t["languages"])}</div></section>
 </body></html>"""
 
 
